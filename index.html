@@ -30,17 +30,17 @@
       --danger-soft: rgba(220, 38, 38, 0.12);
       --warning: #d97706;
       --warning-soft: rgba(217, 119, 6, 0.12);
-      --radius-lg: 16px;
+      --radius-lg: 18px;
       --radius-md: 12px;
       --radius-sm: 8px;
       --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.05);
       --shadow-md: 0 10px 30px -5px rgba(15, 23, 42, 0.07);
-      --shadow-lg: 0 20px 40px -10px rgba(15, 23, 42, 0.12);
+      --shadow-lg: 0 24px 50px -12px rgba(15, 23, 42, 0.14);
     }
 
     [data-theme="dark"] {
       --bg: #070b14;
-      --bg-gradient: radial-gradient(circle at top right, rgba(59, 130, 246, 0.14), transparent 45%),
+      --bg-gradient: radial-gradient(circle at top right, rgba(59, 130, 246, 0.15), transparent 45%),
                      radial-gradient(circle at bottom left, rgba(16, 185, 129, 0.08), transparent 45%);
       --surface: #0f172a;
       --surface-2: #162033;
@@ -62,7 +62,7 @@
       --warning-soft: rgba(251, 191, 36, 0.15);
       --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.3);
       --shadow-md: 0 10px 30px -5px rgba(0, 0, 0, 0.45);
-      --shadow-lg: 0 20px 45px -10px rgba(0, 0, 0, 0.65);
+      --shadow-lg: 0 24px 50px -12px rgba(0, 0, 0, 0.7);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -106,6 +106,7 @@
       align-items: center;
       gap: 14px;
       min-width: 0;
+      cursor: pointer;
     }
 
     .logo-mark {
@@ -124,9 +125,7 @@
       flex-shrink: 0;
     }
 
-    .brand-titles {
-      min-width: 0;
-    }
+    .brand-titles { min-width: 0; }
 
     .brand-kicker {
       display: inline-flex;
@@ -226,15 +225,20 @@
       border-color: var(--primary-hover);
     }
 
+    .btn-lg {
+      padding: 14px 28px;
+      font-size: 15.5px;
+      font-weight: 700;
+      border-radius: 12px;
+    }
+
     .btn-success {
       background: var(--success);
       color: #fff;
       border-color: var(--success);
     }
 
-    .btn-success:hover {
-      filter: brightness(1.06);
-    }
+    .btn-success:hover { filter: brightness(1.06); }
 
     .btn-ghost {
       background: transparent;
@@ -252,16 +256,155 @@
     /* Main Container */
     .wrapper {
       max-width: 1180px;
-      margin: 24px auto 0;
+      margin: 28px auto 0;
       padding: 0 20px;
     }
 
-    /* Config Strip */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md);
+      padding: 24px;
+    }
+
+    /* ================= LANDING / LOBBY VIEW ================= */
+    .lobby-container {
+      max-width: 880px;
+      margin: 12px auto 0;
+      animation: fadeSlide 0.3s ease;
+    }
+
+    .hero-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 36px;
+      box-shadow: var(--shadow-lg);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-card::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 5px;
+      background: linear-gradient(90deg, #2563eb, #38bdf8, #10b981);
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    .hero-title {
+      font-size: 26px;
+      font-weight: 800;
+      line-height: 1.3;
+      margin-bottom: 10px;
+      letter-spacing: -0.02em;
+    }
+
+    .hero-subtitle {
+      font-size: 15px;
+      color: var(--text-secondary);
+      margin-bottom: 24px;
+    }
+
+    .hero-meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .meta-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+    }
+
+    .meta-box span {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .meta-box strong {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .topics-list-wrap {
+      margin-bottom: 26px;
+    }
+
+    .topics-list-label {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    .topics-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .topic-chip {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+
+    .lobby-settings {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+      padding: 16px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      margin-bottom: 26px;
+    }
+
+    .lobby-cta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    /* ================= EXAM WORKSPACE ================= */
     .config-bar {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius-lg);
-      padding: 16px 20px;
+      padding: 14px 20px;
       box-shadow: var(--shadow-sm);
       display: flex;
       flex-wrap: wrap;
@@ -324,9 +467,7 @@
     .toggle-switch input { accent-color: var(--primary); width: 15px; height: 15px; cursor: pointer; }
 
     /* Progress Bar */
-    .progress-wrap {
-      margin-bottom: 20px;
-    }
+    .progress-wrap { margin-bottom: 20px; }
 
     .progress-header {
       display: flex;
@@ -365,18 +506,7 @@
       .workspace { grid-template-columns: 1fr; }
     }
 
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      box-shadow: var(--shadow-md);
-      padding: 24px;
-    }
-
-    /* Question Card Animation */
-    .q-animate {
-      animation: fadeSlide 0.22s ease-out;
-    }
+    .q-animate { animation: fadeSlide 0.22s ease-out; }
 
     @keyframes fadeSlide {
       from { opacity: 0; transform: translateY(6px); }
@@ -409,16 +539,6 @@
       padding: 3px 10px;
       border-radius: 999px;
       font-size: 12px;
-    }
-
-    .topic-chip {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      color: var(--text-secondary);
-      font-size: 12px;
-      font-weight: 600;
-      padding: 5px 12px;
-      border-radius: 999px;
     }
 
     .q-text {
@@ -477,11 +597,7 @@
       transition: all 0.16s ease;
     }
 
-    .choice-label {
-      display: flex;
-      flex-direction: column;
-    }
-
+    .choice-label { display: flex; flex-direction: column; }
     .choice-label strong { font-size: 15px; font-weight: 700; }
     .choice-label span { font-size: 12px; color: var(--text-muted); }
 
@@ -587,10 +703,7 @@
     }
 
     /* Sidebar Answer Sheet */
-    .sidebar-card {
-      position: sticky;
-      top: 84px;
-    }
+    .sidebar-card { position: sticky; top: 84px; }
 
     .sidebar-title {
       font-size: 12px;
@@ -780,7 +893,7 @@
       border-radius: 999px;
     }
 
-    /* Notebook Export Box (Fixes Overflow!) */
+    /* Notebook Export Box */
     .notebook-box {
       margin-top: 18px;
       padding: 18px;
@@ -909,192 +1022,263 @@
   <!-- Topbar -->
   <header class="topbar">
     <div class="topbar-inner">
-      <div class="brand-group">
+      <div class="brand-group" onclick="returnToLobby()" title="Voltar para a Capa Inicial">
         <div class="logo-mark">Q27</div>
         <div class="brand-titles">
           <div class="brand-kicker">Banca Quadrix • Concurso CONFEF 2027</div>
-          <h1 id="sessionTitle">Simulado Dia 01 — Legislação CONFEF/CREFs & Administração Pública</h1>
+          <h1 id="sessionTitle">Plataforma de Simulados CONFEF 2027</h1>
         </div>
       </div>
 
       <div class="topbar-controls">
-        <div class="timer-pill" title="Tempo decorrido">
+        <div class="timer-pill hidden" id="timerPill" title="Tempo decorrido">
           <span id="timerDot" class="timer-dot"></span>
           <span id="timerDisplay">00:00</span>
         </div>
-        <button class="btn" onclick="openImportModal()">📥 Pacote do Dia</button>
+        <button class="btn hidden" id="lobbyBtn" onclick="returnToLobby()">🏠 Capa Inicial</button>
+        <button class="btn" onclick="openImportModal()">📥 Carregar Pacote</button>
         <button class="btn" onclick="toggleTheme()" id="themeBtn">🌙 Escuro</button>
       </div>
     </div>
   </header>
 
   <main class="wrapper">
-    <!-- Config & Action Strip -->
-    <section class="config-bar">
-      <div class="config-fields">
-        <div class="control-group">
-          <label>Modo de Resolução</label>
-          <select id="modeSelect" onchange="renderAll()">
-            <option value="official">Quadrix Oficial (Nota ao Final)</option>
-            <option value="practice">Treino Guiado (Gabarito na Hora)</option>
-          </select>
-        </div>
-        <div class="control-group">
-          <label>Critério de Pontuação</label>
-          <select id="penaltySelect" onchange="renderAll()">
-            <option value="1">Edital Oficial: 1 Errada anula 1 Certa (-1,00)</option>
-            <option value="0.5">Penalidade Parcial (-0,50)</option>
-            <option value="0">Sem Penalidade (0,00)</option>
-          </select>
-        </div>
-        <label class="toggle-switch" title="Avança automaticamente para a próxima questão ao responder">
-          <input type="checkbox" id="autoNextCheck" />
-          <span>Avanço automático</span>
-        </label>
-      </div>
 
-      <div style="display:flex; gap:10px; flex-wrap:wrap;">
-        <button class="btn btn-primary" id="finishBtn" onclick="confirmFinish()">✅ Finalizar Simulado</button>
-      </div>
-    </section>
-
-    <!-- Progress Bar -->
-    <div class="progress-wrap">
-      <div class="progress-header">
-        <span id="progressLabel">Progresso: 0 de 10 itens respondidos</span>
-        <span id="progressPct">0%</span>
-      </div>
-      <div class="progress-track">
-        <div id="progressFill" class="progress-fill"></div>
-      </div>
-    </div>
-
-    <!-- Results Dashboard (Hidden until finished) -->
-    <section id="resultsPanel" class="card results-panel hidden">
-      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:18px;">
-        <h2 style="font-size:18px; font-weight:800;">📊 Boletim Oficial de Desempenho</h2>
-        <span class="topic-chip" id="resDateBadge">Data: 15/12/2026</span>
-      </div>
-
-      <div class="results-top">
-        <div class="score-ring-wrap">
-          <svg width="132" height="132" viewBox="0 0 132 132">
-            <circle cx="66" cy="66" r="56" fill="none" stroke="var(--border)" stroke-width="11" />
-            <circle id="scoreRingCircle" cx="66" cy="66" r="56" fill="none" stroke="var(--primary)" stroke-width="11"
-                    stroke-dasharray="351.86" stroke-dashoffset="351.86" stroke-linecap="round"
-                    transform="rotate(-90 66 66)" style="transition: stroke-dashoffset 0.8s ease;" />
-          </svg>
-          <div class="score-ring-text">
-            <strong id="ringScoreVal">0,00</strong>
-            <span>Nota Líquida</span>
-          </div>
-        </div>
-
-        <div class="kpi-grid">
-          <div class="kpi-card">
-            <span>Acertos (+1,00)</span>
-            <strong id="kpiCorrect" style="color:var(--success)">0</strong>
-          </div>
-          <div class="kpi-card">
-            <span>Erros (-1,00)</span>
-            <strong id="kpiWrong" style="color:var(--danger)">0</strong>
-          </div>
-          <div class="kpi-card">
-            <span>Em Branco (0,00)</span>
-            <strong id="kpiBlank" style="color:var(--warning)">0</strong>
-          </div>
-          <div class="kpi-card">
-            <span>Aproveitamento</span>
-            <strong id="kpiPct" style="color:var(--primary)">0%</strong>
-          </div>
-          <div class="kpi-card">
-            <span>Tempo Total</span>
-            <strong id="kpiTime" style="font-size:18px; margin-top:7px;">00:00</strong>
-          </div>
-        </div>
-      </div>
-
-      <div class="topic-breakdown">
-        <div style="font-size:12px; font-weight:700; text-transform:uppercase; color:var(--text-muted); margin-bottom:8px;">
-          Desempenho por Tópico do Edital
-        </div>
-        <div id="topicBreakdownList"></div>
-      </div>
-
-      <div class="notebook-box">
-        <h3>📓 Exportar Resultado para o Caderno CONFEF 2027</h3>
-        <p style="font-size:13px; color:var(--text-secondary);">
-          Copie o cartão abaixo e cole no chat para salvar a aula no seu histórico individual do Notebook:
+    <!-- ==================== TELA INICIAL (LOBBY) ==================== -->
+    <section id="lobbyScreen" class="lobby-container">
+      <div class="hero-card">
+        <div class="hero-badge" id="lobbyStatusBadge">🎯 Simulado Pronto para Início</div>
+        <h2 class="hero-title" id="lobbyTitle">Simulado Base — Legislação CONFEF/CREFs & Administração Pública</h2>
+        <p class="hero-subtitle" id="lobbySubtitle">
+          Avaliação objetiva no padrão <strong>Certo / Errado</strong> da banca Quadrix. Leia as instruções abaixo e clique em iniciar quando estiver pronto — o cronômetro começa somente após o clique.
         </p>
-        <div id="notebookOutput" class="notebook-preview"></div>
-        <div style="display:flex; gap:10px; flex-wrap:wrap;">
-          <button class="btn btn-primary" onclick="copyNotebookReport()">📋 Copiar Resumo + Link de Revisão</button>
-          <button class="btn btn-success" onclick="startReviewMode('wrong')">🔎 Revisar Erradas / Branco</button>
-          <button class="btn" onclick="startReviewMode('all')">📖 Revisar Todas</button>
+
+        <div class="hero-meta-grid">
+          <div class="meta-box">
+            <span>Data da Aula</span>
+            <strong id="lobbyDate">15/12/2026</strong>
+          </div>
+          <div class="meta-box">
+            <span>Quantidade</span>
+            <strong id="lobbyCount">10 Itens</strong>
+          </div>
+          <div class="meta-box">
+            <span>Sistema de Nota</span>
+            <strong>1 Errada anula 1 Certa</strong>
+          </div>
+          <div class="meta-box">
+            <span>Banca Examinadora</span>
+            <strong>Instituto Quadrix</strong>
+          </div>
+        </div>
+
+        <div class="topics-list-wrap">
+          <div class="topics-list-label">Conteúdos Abordados Neste Simulado</div>
+          <div class="topics-chips" id="lobbyTopicsList"></div>
+        </div>
+
+        <div class="lobby-settings">
+          <div class="control-group">
+            <label>Modo de Correção</label>
+            <select id="lobbyModeSelect" onchange="syncSettingsFromLobby()">
+              <option value="official">Quadrix Oficial (Nota somente ao final)</option>
+              <option value="practice">Treino Guiado (Gabarito comentado na hora)</option>
+            </select>
+          </div>
+          <div class="control-group">
+            <label>Fator de Penalidade</label>
+            <select id="lobbyPenaltySelect" onchange="syncSettingsFromLobby()">
+              <option value="1">Edital Oficial: -1,00 pt por erro</option>
+              <option value="0.5">Penalidade Parcial: -0,50 pt</option>
+              <option value="0">Sem Penalidade: 0,00 pt</option>
+            </select>
+          </div>
+          <label class="toggle-switch">
+            <input type="checkbox" id="lobbyAutoNext" onchange="syncSettingsFromLobby()" />
+            <span>Avanço automático entre questões</span>
+          </label>
+        </div>
+
+        <div class="lobby-cta-row">
+          <div style="font-size:12.5px; color:var(--text-muted);">
+            💡 Atalhos rápidos durante a prova: <kbd>C</kbd> Certo • <kbd>E</kbd> Errado • <kbd>B</kbd> Branco
+          </div>
+          <button class="btn btn-primary btn-lg" onclick="startExam()">
+            🚀 Iniciar Simulado Agora
+          </button>
         </div>
       </div>
+
+      <!-- Histórico na Capa Inicial -->
+      <section class="history-section">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+          <div>
+            <h3 style="font-size:17px; font-weight:800;">🗂️ Simulados Realizados Neste Dispositivo</h3>
+            <p style="font-size:12.5px; color:var(--text-muted);">Clique em qualquer aula abaixo para abrir o gabarito comentado e revisar seus erros.</p>
+          </div>
+          <button class="btn btn-sm" onclick="clearHistory()">Limpar Histórico</button>
+        </div>
+        <div id="lobbyHistoryList" class="history-list"></div>
+      </section>
     </section>
 
-    <!-- Main Workspace: Question + Answer Sheet Sidebar -->
-    <div class="workspace">
-      <section class="card" id="questionCard">
-        <div id="questionContent"></div>
-
-        <div class="q-actions">
-          <div style="display:flex; gap:8px;">
-            <button class="btn" onclick="prevQuestion()">← Anterior</button>
-            <button class="btn" onclick="nextQuestion()">Próxima →</button>
+    <!-- ==================== ÁREA DE PROVA / REVISÃO ==================== -->
+    <div id="examScreen" class="hidden">
+      <!-- Config & Action Strip -->
+      <section class="config-bar">
+        <div class="config-fields">
+          <div class="control-group">
+            <label>Modo de Resolução</label>
+            <select id="modeSelect" onchange="syncSettingsFromExam()">
+              <option value="official">Quadrix Oficial (Nota ao Final)</option>
+              <option value="practice">Treino Guiado (Gabarito na Hora)</option>
+            </select>
           </div>
-          <div style="display:flex; gap:8px; flex-wrap:wrap;">
-            <button class="btn btn-ghost" onclick="markAnswer('B')">⚪ Em Branco (B)</button>
-            <button class="btn btn-ghost" id="flagBtn" onclick="toggleFlag()">🚩 Marcar Dúvida (R)</button>
+          <div class="control-group">
+            <label>Critério de Pontuação</label>
+            <select id="penaltySelect" onchange="syncSettingsFromExam()">
+              <option value="1">Edital Oficial: 1 Errada anula 1 Certa (-1,00)</option>
+              <option value="0.5">Penalidade Parcial (-0,50)</option>
+              <option value="0">Sem Penalidade (0,00)</option>
+            </select>
           </div>
+          <label class="toggle-switch" title="Avança automaticamente para a próxima questão ao responder">
+            <input type="checkbox" id="autoNextCheck" onchange="syncSettingsFromExam()" />
+            <span>Avanço automático</span>
+          </label>
         </div>
 
-        <div class="shortcuts-hint">
-          <span><kbd>C</kbd> Certo</span>
-          <span><kbd>E</kbd> Errado</span>
-          <span><kbd>B</kbd> Branco</span>
-          <span><kbd>R</kbd> Marcar dúvida</span>
-          <span><kbd>←</kbd> <kbd>→</kbd> Navegar</span>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <button class="btn btn-primary" id="finishBtn" onclick="confirmFinish()">✅ Finalizar Simulado</button>
         </div>
       </section>
 
-      <aside class="card sidebar-card">
-        <div class="sidebar-title">
-          <span>Cartão-Resposta</span>
-          <span id="sidebarCounter">0/10</span>
+      <!-- Progress Bar -->
+      <div class="progress-wrap">
+        <div class="progress-header">
+          <span id="progressLabel">Progresso: 0 de 10 itens respondidos</span>
+          <span id="progressPct">0%</span>
         </div>
-
-        <div id="reviewFilters" class="hidden" style="display:flex; gap:4px; flex-wrap:wrap; margin-bottom:12px;">
-          <button class="btn btn-sm" onclick="setFilter('all')">Todas</button>
-          <button class="btn btn-sm" onclick="setFilter('wrong')">Erradas</button>
-          <button class="btn btn-sm" onclick="setFilter('blank')">Branco</button>
-          <button class="btn btn-sm" onclick="setFilter('correct')">Certas</button>
+        <div class="progress-track">
+          <div id="progressFill" class="progress-fill"></div>
         </div>
-
-        <div id="navPills" class="grid-pills"></div>
-
-        <div class="legend-list">
-          <div class="legend-item"><span class="dot" style="background:var(--primary)"></span> Respondida</div>
-          <div class="legend-item"><span class="dot" style="background:var(--warning)"></span> Dúvida / Branco</div>
-          <div class="legend-item"><span class="dot" style="background:var(--success)"></span> Acerto</div>
-          <div class="legend-item"><span class="dot" style="background:var(--danger)"></span> Erro</div>
-        </div>
-      </aside>
-    </div>
-
-    <!-- Local History -->
-    <section class="history-section">
-      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
-        <div>
-          <h2 style="font-size:17px; font-weight:800;">🗂️ Histórico Salvo neste Dispositivo</h2>
-          <p style="font-size:12.5px; color:var(--text-muted);">Cada simulado finalizado fica armazenado por aula para revisão rápida.</p>
-        </div>
-        <button class="btn btn-sm" onclick="clearHistory()">Limpar Histórico</button>
       </div>
-      <div id="historyList" class="history-list"></div>
-    </section>
+
+      <!-- Results Dashboard (Hidden until finished) -->
+      <section id="resultsPanel" class="card results-panel hidden">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:18px;">
+          <h2 style="font-size:18px; font-weight:800;">📊 Boletim Oficial de Desempenho</h2>
+          <span class="topic-chip" id="resDateBadge">Data: 15/12/2026</span>
+        </div>
+
+        <div class="results-top">
+          <div class="score-ring-wrap">
+            <svg width="132" height="132" viewBox="0 0 132 132">
+              <circle cx="66" cy="66" r="56" fill="none" stroke="var(--border)" stroke-width="11" />
+              <circle id="scoreRingCircle" cx="66" cy="66" r="56" fill="none" stroke="var(--primary)" stroke-width="11"
+                      stroke-dasharray="351.86" stroke-dashoffset="351.86" stroke-linecap="round"
+                      transform="rotate(-90 66 66)" style="transition: stroke-dashoffset 0.8s ease;" />
+            </svg>
+            <div class="score-ring-text">
+              <strong id="ringScoreVal">0,00</strong>
+              <span>Nota Líquida</span>
+            </div>
+          </div>
+
+          <div class="kpi-grid">
+            <div class="kpi-card">
+              <span>Acertos (+1,00)</span>
+              <strong id="kpiCorrect" style="color:var(--success)">0</strong>
+            </div>
+            <div class="kpi-card">
+              <span>Erros (-1,00)</span>
+              <strong id="kpiWrong" style="color:var(--danger)">0</strong>
+            </div>
+            <div class="kpi-card">
+              <span>Em Branco (0,00)</span>
+              <strong id="kpiBlank" style="color:var(--warning)">0</strong>
+            </div>
+            <div class="kpi-card">
+              <span>Aproveitamento</span>
+              <strong id="kpiPct" style="color:var(--primary)">0%</strong>
+            </div>
+            <div class="kpi-card">
+              <span>Tempo Total</span>
+              <strong id="kpiTime" style="font-size:18px; margin-top:7px;">00:00</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="topic-breakdown">
+          <div style="font-size:12px; font-weight:700; text-transform:uppercase; color:var(--text-muted); margin-bottom:8px;">
+            Desempenho por Tópico do Edital
+          </div>
+          <div id="topicBreakdownList"></div>
+        </div>
+
+        <div class="notebook-box">
+          <h3>📓 Exportar Resultado para o Caderno CONFEF 2027</h3>
+          <p style="font-size:13px; color:var(--text-secondary);">
+            Copie o cartão abaixo e cole no chat para registrar a nota e o link de revisão nesta aula:
+          </p>
+          <div id="notebookOutput" class="notebook-preview"></div>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <button class="btn btn-primary" onclick="copyNotebookReport()">📋 Copiar Resumo + Link de Revisão</button>
+            <button class="btn btn-success" onclick="startReviewMode('wrong')">🔎 Revisar Erradas / Branco</button>
+            <button class="btn" onclick="startReviewMode('all')">📖 Revisar Todas</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Main Workspace: Question + Answer Sheet Sidebar -->
+      <div class="workspace">
+        <section class="card" id="questionCard">
+          <div id="questionContent"></div>
+
+          <div class="q-actions">
+            <div style="display:flex; gap:8px;">
+              <button class="btn" onclick="prevQuestion()">← Anterior</button>
+              <button class="btn" onclick="nextQuestion()">Próxima →</button>
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button class="btn btn-ghost" onclick="markAnswer('B')">⚪ Em Branco (B)</button>
+              <button class="btn btn-ghost" id="flagBtn" onclick="toggleFlag()">🚩 Marcar Dúvida (R)</button>
+            </div>
+          </div>
+
+          <div class="shortcuts-hint">
+            <span><kbd>C</kbd> Certo</span>
+            <span><kbd>E</kbd> Errado</span>
+            <span><kbd>B</kbd> Branco</span>
+            <span><kbd>R</kbd> Marcar dúvida</span>
+            <span><kbd>←</kbd> <kbd>→</kbd> Navegar</span>
+          </div>
+        </section>
+
+        <aside class="card sidebar-card">
+          <div class="sidebar-title">
+            <span>Cartão-Resposta</span>
+            <span id="sidebarCounter">0/10</span>
+          </div>
+
+          <div id="reviewFilters" class="hidden" style="display:flex; gap:4px; flex-wrap:wrap; margin-bottom:12px;">
+            <button class="btn btn-sm" onclick="setFilter('all')">Todas</button>
+            <button class="btn btn-sm" onclick="setFilter('wrong')">Erradas</button>
+            <button class="btn btn-sm" onclick="setFilter('blank')">Branco</button>
+            <button class="btn btn-sm" onclick="setFilter('correct')">Certas</button>
+          </div>
+
+          <div id="navPills" class="grid-pills"></div>
+
+          <div class="legend-list">
+            <div class="legend-item"><span class="dot" style="background:var(--primary)"></span> Respondida</div>
+            <div class="legend-item"><span class="dot" style="background:var(--warning)"></span> Dúvida / Branco</div>
+            <div class="legend-item"><span class="dot" style="background:var(--success)"></span> Acerto</div>
+            <div class="legend-item"><span class="dot" style="background:var(--danger)"></span> Erro</div>
+          </div>
+        </aside>
+      </div>
+    </div>
   </main>
 
   <!-- Confirm Finish Modal -->
@@ -1112,16 +1296,16 @@
   <!-- Import Modal -->
   <div id="importModal" class="modal-overlay">
     <div class="modal-box">
-      <h3 style="font-size:18px; font-weight:800; margin-bottom:6px;">📥 Carregar Pacote de Questões do Dia</h3>
+      <h3 style="font-size:18px; font-weight:800; margin-bottom:6px;">📥 Carregar Pacote de Questões</h3>
       <p style="font-size:13px; color:var(--text-secondary);">
-        Cole abaixo o link do simulado ou o JSON gerado após a nossa aula de estudos:
+        Cole abaixo o link do simulado ou o JSON gerado na aula do caderno CONFEF 2027:
       </p>
-      <textarea id="importInput" placeholder='{"titulo":"Aula 02 — Direito Administrativo","data":"16/12/2026","questoes":[...]}'></textarea>
+      <textarea id="importInput" placeholder='{"titulo":"Aula 01 — ...","data":"16/12/2026","questoes":[...]}'></textarea>
       <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px;">
         <button class="btn" onclick="copyShareLink()">🔗 Copiar Link Desta Prova</button>
         <div style="display:flex; gap:8px;">
           <button class="btn" onclick="closeImportModal()">Cancelar</button>
-          <button class="btn btn-primary" onclick="applyImport()">Carregar Agora</button>
+          <button class="btn btn-primary" onclick="applyImport()">Carregar na Capa</button>
         </div>
       </div>
     </div>
@@ -1131,7 +1315,7 @@
 
   <script>
     const DEFAULT_SESSION = {
-      titulo: "Simulado Dia 01 — Legislação CONFEF/CREFs & Administração Pública",
+      titulo: "Simulado Modelo — Legislação CONFEF/CREFs & Administração Pública",
       data: new Date().toLocaleDateString("pt-BR"),
       questoes: [
         {
@@ -1211,6 +1395,7 @@
     let answers = {};
     let flagged = {};
     let currentIdx = 0;
+    let started = false;
     let finished = false;
     let filterMode = "all";
     let secondsElapsed = 0;
@@ -1242,8 +1427,10 @@
           if (parsedRev && parsedRev.sessionData) {
             session = parsedRev.sessionData;
             answers = parsedRev.userAnswers || {};
+            started = true;
             finished = true;
             setTimeout(() => {
+              showExamScreen();
               document.getElementById("timerDot").classList.add("paused");
               document.getElementById("reviewFilters").classList.remove("hidden");
               executeFinish(false);
@@ -1253,21 +1440,91 @@
         } catch (_) {}
       }
 
-      if (!raw) return;
-      try {
-        const parsed = decodePayload(raw);
-        if (parsed && Array.isArray(parsed.questoes) && parsed.questoes.length > 0) {
-          session = parsed;
-        }
-      } catch (_) {}
+      if (raw) {
+        try {
+          const parsed = decodePayload(raw);
+          if (parsed && Array.isArray(parsed.questoes) && parsed.questoes.length > 0) {
+            session = parsed;
+            document.getElementById("lobbyStatusBadge").textContent = "📥 Simulado Carregado da Aula";
+          }
+        } catch (_) {}
+      }
+
+      renderLobby();
+    }
+
+    function renderLobby() {
+      started = false;
+      clearInterval(timerInterval);
+      document.getElementById("lobbyScreen").classList.remove("hidden");
+      document.getElementById("examScreen").classList.add("hidden");
+      document.getElementById("timerPill").classList.add("hidden");
+      document.getElementById("lobbyBtn").classList.add("hidden");
+
+      document.getElementById("sessionTitle").textContent = session.titulo || "Plataforma de Simulados CONFEF 2027";
+      document.getElementById("lobbyTitle").textContent = session.titulo || "Simulado CONFEF 2027";
+      document.getElementById("lobbyDate").textContent = session.data || new Date().toLocaleDateString("pt-BR");
+      document.getElementById("lobbyCount").textContent = `${session.questoes.length} Itens (Certo / Errado)`;
+
+      const uniqueTopics = [...new Set(session.questoes.map(q => q.disciplina))];
+      document.getElementById("lobbyTopicsList").innerHTML = uniqueTopics
+        .map(t => `<span class="topic-chip">${t}</span>`)
+        .join("");
+
+      renderHistory("lobbyHistoryList");
+    }
+
+    function returnToLobby() {
+      if (started && !finished) {
+        clearInterval(timerInterval);
+      }
+      renderLobby();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function syncSettingsFromLobby() {
+      document.getElementById("modeSelect").value = document.getElementById("lobbyModeSelect").value;
+      document.getElementById("penaltySelect").value = document.getElementById("lobbyPenaltySelect").value;
+      document.getElementById("autoNextCheck").checked = document.getElementById("lobbyAutoNext").checked;
+    }
+
+    function syncSettingsFromExam() {
+      document.getElementById("lobbyModeSelect").value = document.getElementById("modeSelect").value;
+      document.getElementById("lobbyPenaltySelect").value = document.getElementById("penaltySelect").value;
+      document.getElementById("lobbyAutoNext").checked = document.getElementById("autoNextCheck").checked;
+      renderAll();
+    }
+
+    function showExamScreen() {
+      document.getElementById("lobbyScreen").classList.add("hidden");
+      document.getElementById("examScreen").classList.remove("hidden");
+      document.getElementById("timerPill").classList.remove("hidden");
+      document.getElementById("lobbyBtn").classList.remove("hidden");
+    }
+
+    function startExam() {
+      syncSettingsFromLobby();
+      started = true;
+      finished = false;
+      answers = {};
+      flagged = {};
+      filterMode = "all";
+      currentIdx = 0;
+      document.getElementById("resultsPanel").classList.add("hidden");
+      document.getElementById("reviewFilters").classList.add("hidden");
+      showExamScreen();
+      startTimer();
+      renderAll();
+      window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
     function startTimer() {
       clearInterval(timerInterval);
       secondsElapsed = 0;
+      document.getElementById("timerDisplay").textContent = "00:00";
       document.getElementById("timerDot").classList.remove("paused");
       timerInterval = setInterval(() => {
-        if (finished) return;
+        if (finished || !started) return;
         secondsElapsed++;
         const m = String(Math.floor(secondsElapsed / 60)).padStart(2, "0");
         const s = String(secondsElapsed % 60).padStart(2, "0");
@@ -1311,7 +1568,6 @@
 
       renderPills();
       renderQuestion();
-      renderHistory();
     }
 
     function renderPills() {
@@ -1431,7 +1687,7 @@
     }
 
     function markAnswer(val) {
-      if (finished) return;
+      if (finished || !started) return;
       const q = session.questoes[currentIdx];
       answers[q.id] = val;
       renderAll();
@@ -1482,6 +1738,7 @@
     function executeFinish(saveHistoryFlag = true) {
       closeConfirmModal();
       finished = true;
+      started = true;
       clearInterval(timerInterval);
       document.getElementById("timerDot").classList.add("paused");
 
@@ -1515,12 +1772,10 @@
       document.getElementById("kpiPct").textContent = `${pct}%`;
       document.getElementById("kpiTime").textContent = timeText;
 
-      // Animate SVG Ring
       const circumference = 351.86;
       const ratio = Math.min(1, netScore / session.questoes.length);
       document.getElementById("scoreRingCircle").style.strokeDashoffset = circumference * (1 - ratio);
 
-      // Render Topic Breakdown
       const topicList = document.getElementById("topicBreakdownList");
       topicList.innerHTML = Object.entries(topicMap).map(([disc, data]) => {
         const tPct = Math.round((data.correct / data.total) * 100);
@@ -1573,6 +1828,7 @@
       answers = {};
       flagged = {};
       finished = false;
+      started = true;
       filterMode = "all";
       currentIdx = 0;
       document.getElementById("resultsPanel").classList.add("hidden");
@@ -1600,7 +1856,7 @@
     function copyNotebookReport() {
       const text = document.getElementById("notebookOutput").textContent;
       navigator.clipboard.writeText(text).then(() => {
-        showToast("📋 Resumo + Link de Revisão copiados! Cole aqui no chat.");
+        showToast("📋 Resumo + Link de Revisão copiados! Cole no chat para salvar.");
       });
     }
 
@@ -1610,8 +1866,9 @@
       localStorage.setItem("confef_simulados_v2", JSON.stringify(hist.slice(0, 40)));
     }
 
-    function renderHistory() {
-      const listEl = document.getElementById("historyList");
+    function renderHistory(targetId = "lobbyHistoryList") {
+      const listEl = document.getElementById(targetId);
+      if (!listEl) return;
       const hist = JSON.parse(localStorage.getItem("confef_simulados_v2") || "[]");
       if (hist.length === 0) {
         listEl.innerHTML = `<div class="card" style="text-align:center; color:var(--text-muted); font-size:13.5px;">Nenhum simulado finalizado neste navegador ainda.</div>`;
@@ -1640,16 +1897,18 @@
       if (!item) return;
       session = item.sessionData;
       answers = item.userAnswers || {};
+      started = true;
       finished = true;
       filterMode = "all";
       currentIdx = 0;
+      showExamScreen();
       document.getElementById("reviewFilters").classList.remove("hidden");
       executeFinish(false);
     }
 
     function clearHistory() {
       localStorage.removeItem("confef_simulados_v2");
-      renderHistory();
+      renderHistory("lobbyHistoryList");
       showToast("🗑️ Histórico local limpo.");
     }
 
@@ -1671,14 +1930,11 @@
         answers = {};
         flagged = {};
         finished = false;
-        filterMode = "all";
-        currentIdx = 0;
-        document.getElementById("resultsPanel").classList.add("hidden");
-        document.getElementById("reviewFilters").classList.add("hidden");
-        startTimer();
-        renderAll();
+        started = false;
+        document.getElementById("lobbyStatusBadge").textContent = "📥 Novo Pacote Carregado";
         closeImportModal();
-        showToast("✅ Novo simulado carregado com sucesso!");
+        renderLobby();
+        showToast("✅ Pacote carregado na Capa Inicial!");
       } catch (e) {
         alert("Não foi possível ler o pacote. Verifique se colou o link ou o JSON completo.");
       }
@@ -1706,7 +1962,8 @@
     document.getElementById("themeBtn").textContent = savedTheme === "dark" ? "☀️ Claro" : "🌙 Escuro";
 
     document.addEventListener("keydown", (e) => {
-      if (document.getElementById("importModal").classList.contains("open") ||
+      if (!started ||
+          document.getElementById("importModal").classList.contains("open") ||
           document.getElementById("confirmModal").classList.contains("open")) return;
       const k = e.key.toLowerCase();
       if (k === "c") markAnswer("C");
@@ -1718,8 +1975,6 @@
     });
 
     initFromUrl();
-    startTimer();
-    renderAll();
   </script>
 </body>
 </html>
