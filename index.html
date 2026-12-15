@@ -1391,7 +1391,12 @@
       ]
     };
 
-    let session = JSON.parse(JSON.stringify(DEFAULT_SESSION));
+    const SESSIONS_DB = {
+      "1": DEFAULT_SESSION
+    };
+
+    let currentDayKey = "1";
+    let session = JSON.parse(JSON.stringify(SESSIONS_DB["1"]));
     let answers = {};
     let flagged = {};
     let currentIdx = 0;
@@ -1408,25 +1413,33 @@
       setTimeout(() => t.classList.remove("show"), 3200);
     }
 
-    function encodePayload(obj) {
+    function encodeCompact(obj) {
       return btoa(unescape(encodeURIComponent(JSON.stringify(obj))));
     }
 
-    function decodePayload(str) {
+    function decodeCompact(str) {
       return JSON.parse(decodeURIComponent(escape(atob(str))));
     }
 
     function initFromUrl() {
+      const hash = window.location.hash || "";
       const params = new URLSearchParams(window.location.search);
-      const revRaw = params.get("revisao");
-      const raw = params.get("sessao") || (window.location.hash.startsWith("#dados=") ? window.location.hash.slice(7) : null);
 
-      if (revRaw) {
+      // 1. Suporte a link curto de revisão: #rev=dia:1|ans:CECEB...
+      if (hash.startsWith("#rev=")) {
         try {
-          const parsedRev = decodePayload(revRaw);
-          if (parsedRev && parsedRev.sessionData) {
-            session = parsedRev.sessionData;
-            answers = parsedRev.userAnswers || {};
+          const rawRev = decodeURIComponent(hash.slice(5));
+          const parts = Object.fromEntries(rawRev.split("|").map(p => p.split(":")));
+          const dayKey = parts.dia || "1";
+          if (SESSIONS_DB[dayKey]) {
+            currentDayKey = dayKey;
+            session = JSON.parse(JSON.stringify(SESSIONS_DB[dayKey]));
+            const ansStr = parts.ans || "";
+            answers = {};
+            session.questoes.forEach((q, i) => {
+              const ch = ansStr[i];
+              if (ch === "C" || ch === "E" || ch === "B") answers[q.id] = ch;
+            });
             started = true;
             finished = true;
             setTimeout(() => {
@@ -1440,9 +1453,29 @@
         } catch (_) {}
       }
 
+      // 2. Suporte a link curto de aula: #dia=1
+      if (hash.startsWith("#dia=")) {
+        const dayKey = hash.slice(5).trim();
+        if (SESSIONS_DB[dayKey]) {
+          currentDayKey = dayKey;
+          session = JSON.parse(JSON.stringify(SESSIONS_DB[dayKey]));
+          document.getElementById("lobbyStatusBadge").textContent = `🎯 Aula ${dayKey.padStart(2, "0")} Carregada`;
+        }
+      } else {
+        // 3. Seleção automática pela data atual se corresponder a alguma aula salva
+        const todayStr = new Date().toLocaleDateString("pt-BR");
+        const foundEntry = Object.entries(SESSIONS_DB).find(([k, s]) => s.data === todayStr);
+        if (foundEntry) {
+          currentDayKey = foundEntry[0];
+          session = JSON.parse(JSON.stringify(foundEntry[1]));
+        }
+      }
+
+      // 4. Suporte opcional a ?sessao=
+      const raw = params.get("sessao");
       if (raw) {
         try {
-          const parsed = decodePayload(raw);
+          const parsed = decodeCompact(raw);
           if (parsed && Array.isArray(parsed.questoes) && parsed.questoes.length > 0) {
             session = parsed;
             document.getElementById("lobbyStatusBadge").textContent = "📥 Simulado Carregado da Aula";
@@ -1791,8 +1824,8 @@
       }).join("");
 
       const baseUrl = window.location.origin + window.location.pathname;
-      const reviewPayload = encodePayload({ sessionData: session, userAnswers: answers });
-      const reviewUrl = `${baseUrl}?revisao=${reviewPayload}`;
+      const compactAns = session.questoes.map(q => answers[q.id] || "B").join("");
+      const reviewUrl = `${baseUrl}#rev=dia:${currentDayKey}|ans:${compactAns}`;
 
       const report = [
         `📌 SIMULADO REALIZADO — CONFEF 2027 (QUADRIX)`,
@@ -1941,12 +1974,11 @@
     }
 
     function copyShareLink() {
-      const encoded = encodePayload(session);
       const baseUrl = window.location.origin + window.location.pathname;
-      const fullUrl = `${baseUrl}?sessao=${encoded}`;
+      const fullUrl = SESSIONS_DB[currentDayKey] ? `${baseUrl}#dia=${currentDayKey}` : `${baseUrl}?sessao=${encodeCompact(session)}`;
       document.getElementById("importInput").value = fullUrl;
       navigator.clipboard?.writeText(fullUrl);
-      showToast("🔗 Link do simulado copiado!");
+      showToast("🔗 Link curto do simulado copiado!");
     }
 
     function toggleTheme() {
