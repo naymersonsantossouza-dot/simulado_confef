@@ -205,13 +205,19 @@
       user-select: none;
     }
 
-    .btn:hover {
+    .btn:hover:not(:disabled) {
       border-color: var(--border-strong);
       background: var(--surface-2);
       transform: translateY(-1px);
     }
 
-    .btn:active { transform: translateY(0); }
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .btn:active:not(:disabled) { transform: translateY(0); }
 
     .btn-primary {
       background: var(--primary);
@@ -220,7 +226,7 @@
       box-shadow: 0 4px 12px var(--primary-glow);
     }
 
-    .btn-primary:hover {
+    .btn-primary:hover:not(:disabled) {
       background: var(--primary-hover);
       border-color: var(--primary-hover);
     }
@@ -270,9 +276,29 @@
 
     /* ================= LANDING / LOBBY VIEW ================= */
     .lobby-container {
-      max-width: 880px;
+      max-width: 900px;
       margin: 12px auto 0;
       animation: fadeSlide 0.3s ease;
+    }
+
+    .day-switcher-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px 18px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .day-switcher-bar select {
+      max-width: 520px;
+      width: 100%;
+      font-weight: 600;
     }
 
     .hero-card {
@@ -306,6 +332,11 @@
       letter-spacing: 0.04em;
       text-transform: uppercase;
       margin-bottom: 16px;
+    }
+
+    .hero-badge.pending {
+      background: var(--warning-soft);
+      color: var(--warning);
     }
 
     .hero-title {
@@ -373,9 +404,9 @@
       background: var(--surface-2);
       border: 1px solid var(--border);
       color: var(--text-secondary);
-      font-size: 12px;
+      font-size: 12.5px;
       font-weight: 600;
-      padding: 5px 12px;
+      padding: 6px 13px;
       border-radius: 999px;
     }
 
@@ -1046,6 +1077,14 @@
 
     <!-- ==================== TELA INICIAL (LOBBY) ==================== -->
     <section id="lobbyScreen" class="lobby-container">
+      <!-- Seletor de Cronograma (40 Dias) -->
+      <div class="day-switcher-bar">
+        <div style="display:flex; align-items:center; gap:8px;">
+          <span style="font-size:12px; font-weight:700; text-transform:uppercase; color:var(--text-muted);">📅 Cronograma (40 Dias):</span>
+        </div>
+        <select id="daySelectDropdown" onchange="selectDayFromDropdown(this.value)"></select>
+      </div>
+
       <div class="hero-card">
         <div class="hero-badge" id="lobbyStatusBadge">🎯 Simulado Pronto para Início</div>
         <h2 class="hero-title" id="lobbyTitle">Dia 1 — Ética no Setor Público e CF/88 (Art. 37 — Princípios LIMPE)</h2>
@@ -1073,11 +1112,11 @@
         </div>
 
         <div class="topics-list-wrap">
-          <div class="topics-list-label">Conteúdos Abordados Neste Simulado</div>
+          <div class="topics-list-label">Conteúdo Programático do Dia</div>
           <div class="topics-chips" id="lobbyTopicsList"></div>
         </div>
 
-        <div class="lobby-settings">
+        <div class="lobby-settings" id="lobbySettingsBox">
           <div class="control-group">
             <label>Modo de Correção</label>
             <select id="lobbyModeSelect" onchange="syncSettingsFromLobby()">
@@ -1100,10 +1139,10 @@
         </div>
 
         <div class="lobby-cta-row">
-          <div style="font-size:12.5px; color:var(--text-muted);">
+          <div style="font-size:12.5px; color:var(--text-muted);" id="lobbyHintText">
             💡 Atalhos rápidos durante a prova: <kbd>C</kbd> Certo • <kbd>E</kbd> Errado • <kbd>B</kbd> Branco
           </div>
-          <button class="btn btn-primary btn-lg" onclick="startExam()">
+          <button class="btn btn-primary btn-lg" id="startExamBtn" onclick="startExam()">
             🚀 Iniciar Simulado Agora
           </button>
         </div>
@@ -1298,14 +1337,14 @@
     <div class="modal-box">
       <h3 style="font-size:18px; font-weight:800; margin-bottom:6px;">📥 Carregar Pacote de Questões</h3>
       <p style="font-size:13px; color:var(--text-secondary);">
-        Cole abaixo o link do simulado ou o JSON gerado na aula do caderno CONFEF 2027:
+        Cole abaixo o JSON das questões gerado na aula do dia (fica salvo automaticamente neste navegador):
       </p>
-      <textarea id="importInput" placeholder='{"titulo":"Aula 01 — ...","data":"16/12/2026","questoes":[...]}'></textarea>
+      <textarea id="importInput" placeholder='{"titulo":"Dia 2 — Improbidade Administrativa...","data":"18/12/2026","questoes":[...]}'></textarea>
       <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px;">
-        <button class="btn" onclick="copyShareLink()">🔗 Copiar Link Desta Prova</button>
+        <button class="btn" onclick="copyShareLink()">🔗 Copiar Link Desta Aula</button>
         <div style="display:flex; gap:8px;">
           <button class="btn" onclick="closeImportModal()">Cancelar</button>
-          <button class="btn btn-primary" onclick="applyImport()">Carregar na Capa</button>
+          <button class="btn btn-primary" onclick="applyImport()">Salvar e Abrir na Capa</button>
         </div>
       </div>
     </div>
@@ -1314,89 +1353,124 @@
   <div id="toast" class="toast"></div>
 
   <script>
-    const DEFAULT_SESSION = {
-      titulo: "Dia 1 — Ética no Setor Público e CF/88 (Art. 37 — Princípios LIMPE)",
-      data: "16/12/2026",
-      questoes: [
-        {
-          id: 1,
-          disciplina: "Princípios Constitucionais (Art. 37 CF/88)",
-          enunciado: "Os princípios constitucionais expressos da Administração Pública — legalidade, impessoalidade, moralidade, publicidade e eficiência — aplicam-se exclusivamente à administração direta da União, dos Estados, do Distrito Federal e dos Municípios, não alcançando as autarquias profissionais.",
-          gabarito: "E",
-          comentario: "ERRADO. Conforme o caput do art. 37 da Constituição Federal de 1988, os princípios da Administração Pública (LIMPE) obedecem-se obrigatoriamente pela administração pública direta e indireta de qualquer dos Poderes da União, dos Estados, do Distrito Federal e dos Municípios — o que inclui as autarquias, como o CONFEF e os CREFs."
-        },
-        {
-          id: 2,
-          disciplina: "Princípio da Legalidade",
-          enunciado: "Enquanto na esfera privada o particular pode fazer tudo o que a lei não proíbe, na Administração Pública o princípio da legalidade estrita determina que o agente público somente pode atuar quando houver autorização ou determinação legal.",
-          gabarito: "C",
-          comentario: "CERTO. Trata-se da clássica distinção entre autonomia da vontade (direito privado) e legalidade administrativa estrita (art. 37, caput, da CF/88): o gestor público só pode agir conforme previsto em lei."
-        },
-        {
-          id: 3,
-          disciplina: "Princípio da Impessoalidade",
-          enunciado: "A vedação constitucional à promoção pessoal de autoridades ou servidores públicos em publicidades de atos, programas, obras, serviços e campanhas dos órgãos públicos decorre diretamente do princípio da impessoalidade.",
-          gabarito: "C",
-          comentario: "CERTO. Conforme o art. 37, § 1º, da CF/88, a publicidade oficial deve ter caráter educativo, informativo ou de orientação social, dela não podendo constar nomes, símbolos ou imagens que caracterizem promoção pessoal, sob pena de violação à impessoalidade."
-        },
-        {
-          id: 4,
-          disciplina: "Princípio da Moralidade",
-          enunciado: "O cumprimento formal e literal da lei pelo agente público é suficiente para satisfazer o princípio da moralidade administrativa, sendo vedado ao controle judicial invalidar ato legal sob o fundamento de desvio ético ou desonestidade.",
-          gabarito: "E",
-          comentario: "ERRADO. A moralidade administrativa possui autonomia jurídica no art. 37 da CF/88 e exige atuação segundo padrões éticos de probidade, boa-fé e lealdade institucional. Um ato pode aparentar legalidade formal e ainda assim ser nulo por ofensa à moralidade."
-        },
-        {
-          id: 5,
-          disciplina: "Princípio da Publicidade",
-          enunciado: "O princípio da publicidade exige a divulgação oficial dos atos administrativos como requisito de transparência e controle social, admitindo-se exceções constitucionais apenas quando o sigilo for imprescindível à segurança da sociedade e do Estado ou à proteção da intimidade.",
-          gabarito: "C",
-          comentario: "CERTO. A publicidade é a regra geral na Administração Pública (art. 37, caput, e art. 5º, XXXIII e LX, da CF/88), comportando restrição apenas nas hipóteses constitucionalmente protegidas de sigilo."
-        },
-        {
-          id: 6,
-          disciplina: "Princípio da Eficiência",
-          enunciado: "O princípio da eficiência, introduzido expressamente no caput do art. 37 da Constituição Federal pela Emenda Constitucional nº 19/1998, impõe ao agente público a busca pelo melhor desempenho funcional e à Administração a racionalização e qualidade dos serviços prestados.",
-          gabarito: "C",
-          comentario: "CERTO. A EC nº 19/1998 inseriu expressamente a eficiência no rol do art. 37 da CF/88, exigindo produtividade, economicidade, celeridade e resultados satisfatórios ao cidadão."
-        },
-        {
-          id: 7,
-          disciplina: "Ética no Setor Público",
-          enunciado: "Na função pública, a conduta ética do servidor ou empregado de conselho profissional limita-se ao cumprimento da jornada de trabalho e das metas técnicas, não abrangendo a cortesia no atendimento nem a preservação da imagem institucional.",
-          gabarito: "E",
-          comentario: "ERRADO. A ética no setor público abrange tanto o rigor técnico e a probidade quanto o decoro, a urbanidade, a cortesia no atendimento ao cidadão e o zelo pela credibilidade e imagem da instituição pública."
-        },
-        {
-          id: 8,
-          disciplina: "Ética e Conduta Profissional",
-          enunciado: "O servidor ou empregado público deve abster-se de utilizar o cargo, função ou informações privilegiadas obtidas em razão do trabalho para obter favorecimento para si ou para terceiros, ainda que tal conduta não cause prejuízo financeiro direto aos cofres da entidade.",
-          gabarito: "C",
-          comentario: "CERTO. A vedação ao conflito de interesses e ao uso de informações privilegiadas em benefício próprio ou de terceiros é dever ético fundamental na função pública, independentemente de dano patrimonial."
-        },
-        {
-          id: 9,
-          disciplina: "CF/88 — Concurso e Cargos (Art. 37)",
-          enunciado: "Nos termos do art. 37, II, da Constituição Federal, a investidura em cargo ou emprego público depende de aprovação prévia em concurso público de provas ou de provas e títulos, ressalvadas as nomeações para cargo em comissão declarado em lei de livre nomeação e exoneração.",
-          gabarito: "C",
-          comentario: "CERTO. Literalidade do art. 37, II, da CF/88, regra plenamente aplicável aos conselhos de fiscalização profissional (STF, ADI 1.717)."
-        },
-        {
-          id: 10,
-          disciplina: "CF/88 — Responsabilidade Civil (Art. 37, § 6º)",
-          enunciado: "As pessoas jurídicas de direito público responderão pelos danos que seus agentes, nessa qualidade, causarem a terceiros, assegurado o direito de regresso contra o responsável apenas nos casos de dolo, excluída a hipótese de culpa.",
-          gabarito: "E",
-          comentario: "ERRADO. Conforme o art. 37, § 6º, da CF/88, a responsabilidade do Estado/autarquia é objetiva, mas o direito de regresso contra o agente causador do dano cabe nos casos de dolo OU culpa (responsabilidade subjetiva do agente)."
-        }
-      ]
-    };
+    const CRONOGRAMA_META = [{"dia": "1", "data": "16/12/2026", "titulo": "Dia 1 — Ética no Setor Público e CF/88 (Art. 37 — Princípios LIMPE)", "ementa": "Ética na função pública, conduta profissional e princípios constitucionais da Administração Pública (art. 37 da CF: LIMPE)"}, {"dia": "2", "data": "18/12/2026", "titulo": "Dia 2 — Improbidade Administrativa (Lei nº 8.429/1992)", "ementa": "Sujeitos, atos de improbidade (enriquecimento ilícito, prejuízo ao erário e violação aos princípios), dolo e sanções aplicáveis"}, {"dia": "3", "data": "20/12/2026", "titulo": "Dia 3 — Noções de Administração I", "ementa": "Funções administrativas (planejamento, organização, direção e controle), estrutura organizacional, eficiência, eficácia e efetividade"}, {"dia": "4", "data": "22/12/2026", "titulo": "Dia 4 — Processo Administrativo (Lei nº 9.784/1999)", "ementa": "Princípios, direitos e deveres dos administrados, competência, impedimento/suspeição, instrução, motivação, decisão e recursos administrativos"}, {"dia": "5", "data": "24/12/2026", "titulo": "Dia 5 — Transparência e Acesso à Informação (LAI — Lei nº 12.527/2011)", "ementa": "Transparência ativa e passiva, pedidos de acesso, prazos, recursos, restrições de acesso e proteção de informações pessoais"}, {"dia": "6", "data": "26/12/2026", "titulo": "Dia 6 — Noções de Administração II", "ementa": "Organização de rotinas, agendas, prazos e reuniões; apoio logístico a eventos; fluxogramas, checklists, controles e indicadores"}, {"dia": "7", "data": "28/12/2026", "titulo": "Dia 7 — Proteção de Dados Pessoais (LGPD — Lei nº 13.709/2018)", "ementa": "Conceitos (dados pessoais, sensíveis, agentes de tratamento), princípios, bases legais, direitos dos titulares e tratamento pelo poder público"}, {"dia": "8", "data": "30/12/2026", "titulo": "Dia 8 — Legislação do Sistema CONFEF/CREFs (Lei nº 9.696/1998 e Lei nº 14.386/2022)", "ementa": "Regulamentação da profissão de Educação Física, registro e fiscalização, natureza jurídica, organização e competências do CONFEF e dos CREFs"}, {"dia": "9", "data": "02/01/2027", "titulo": "Dia 9 — Regimento Interno do CONFEF (Resolução CONFEF nº 448/2022)", "ementa": "Finalidades, estrutura organizacional, composição, competências e funcionamento dos órgãos do Conselho"}, {"dia": "10", "data": "04/01/2027", "titulo": "Dia 10 — Atendimento ao Público", "ementa": "Atendimento presencial, telefônico e digital; comunicação, cortesia, trabalho em equipe, administração de conflitos e protocolos"}, {"dia": "11", "data": "06/01/2027", "titulo": "Dia 11 — Redação Oficial I", "ementa": "Características das comunicações oficiais, atributos (clareza, concisão, formalidade, impessoalidade) e Padrão Ofício (MRPR)"}, {"dia": "12", "data": "08/01/2027", "titulo": "Dia 12 — Redação Oficial II", "ementa": "Elaboração, padronização e conferência de ofícios, atas, formulários, relatórios e mensagens eletrônicas institucionais"}, {"dia": "13", "data": "10/01/2027", "titulo": "Dia 13 — Simulado Cumulativo (Semanas 1 a 4)", "ementa": "Bateria pesada de consolidação: Complementares + Noções de Administração + Atendimento + Redação Oficial"}, {"dia": "14", "data": "12/01/2027", "titulo": "Dia 14 — Protocolo e Processos Administrativos", "ementa": "Recebimento, registro, distribuição e tramitação de documentos; autuação, instrução e controle de processos administrativos"}, {"dia": "15", "data": "14/01/2027", "titulo": "Dia 15 — Arquivologia I (Legislação e Ciclo Vital — Lei nº 8.159/1991)", "ementa": "Classificação, arquivamento, teoria das três idades, temporalidade e destinação documental"}, {"dia": "16", "data": "16/01/2027", "titulo": "Dia 16 — Arquivologia II (Arquivos Físicos e Digitais)", "ementa": "Organização de arquivos físicos e digitais, métodos de arquivamento, indexação, controle de versões, acesso e preservação"}, {"dia": "17", "data": "18/01/2027", "titulo": "Dia 17 — Licitações e Contratação Direta (Lei nº 14.133/2021)", "ementa": "Noções de licitação e contratação direta (dispensa e inexigibilidade), pesquisa de preços, cotações e organização da documentação"}, {"dia": "18", "data": "20/01/2027", "titulo": "Dia 18 — Fiscalização de Contratos, Convênios e Patrocínios", "ementa": "Fiscalização administrativa de contratos (Lei nº 14.133/2021), convênios, patrocínios, comprovação da execução e prestação de contas"}, {"dia": "19", "data": "22/01/2027", "titulo": "Dia 19 — Administração de Materiais", "ementa": "Requisição, recebimento, armazenamento e distribuição de materiais; controle de estoques, reposição e inventário"}, {"dia": "20", "data": "24/01/2027", "titulo": "Dia 20 — Administração de Patrimônio", "ementa": "Registro, movimentação e conservação de bens; tombamento, termos de responsabilidade e controle de manutenção"}, {"dia": "21", "data": "26/01/2027", "titulo": "Dia 21 — Aprofundamento Dirigido: Complementares", "ementa": "Lei nº 9.696/1998 + Regimento Interno do CONFEF (Res. 448/2022) + LGPD + LAI (prazos e competências)"}, {"dia": "22", "data": "28/01/2027", "titulo": "Dia 22 — Aprofundamento Dirigido: Específicos I", "ementa": "Lei nº 14.133/2021 (contratação direta, pesquisa de preços e fiscalização) + Redação Oficial"}, {"dia": "23", "data": "30/01/2027", "titulo": "Dia 23 — Aprofundamento Dirigido: Específicos II", "ementa": "Protocolo, Arquivologia (Lei nº 8.159/1991) e Administração de Materiais e Patrimônio"}, {"dia": "24", "data": "02/02/2027", "titulo": "Dia 24 — Simulado Temático Complementares (30 itens)", "ementa": "Simulado fechado no formato exato da prova de Conhecimentos Complementares"}, {"dia": "25", "data": "04/02/2027", "titulo": "Dia 25 — Simulado Temático Específicos (50 itens)", "ementa": "Simulado fechado no formato exato da prova de Conhecimentos Específicos"}, {"dia": "26", "data": "06/02/2027", "titulo": "Dia 26 — Caderno de Erros (Fase 1) + Recuperação", "ementa": "Revisão cirúrgica de todos os itens errados nas Semanas 1 a 8 + Simulado de Recuperação"}, {"dia": "27", "data": "08/02/2027", "titulo": "Dia 27 — Língua Portuguesa I", "ementa": "Compreensão e interpretação de textos variados, tipos textuais, figuras de linguagem, ortografia oficial e semântica"}, {"dia": "28", "data": "10/02/2027", "titulo": "Dia 28 — Língua Portuguesa II", "ementa": "Emprego das classes de palavras, colocação pronominal, tempos/modos verbais, coesão, coerência e conectores"}, {"dia": "29", "data": "12/02/2027", "titulo": "Dia 29 — Língua Portuguesa III", "ementa": "Sintaxe (coordenação/subordinação), concordância, regência, crase, pontuação e reescrita de frases"}, {"dia": "30", "data": "14/02/2027", "titulo": "Dia 30 — Raciocínio Lógico e Matemática I", "ementa": "Conjuntos numéricos, razão, proporção, porcentagem, regra de três, funções/equações (1º e 2º graus), PA e PG"}, {"dia": "31", "data": "16/02/2027", "titulo": "Dia 31 — Raciocínio Lógico e Matemática II", "ementa": "Análise combinatória (arranjos, combinações, permutações), probabilidade, estatística básica e gráficos/tabelas"}, {"dia": "32", "data": "18/02/2027", "titulo": "Dia 32 — Raciocínio Lógico e Matemática III", "ementa": "Estruturas lógicas, proposições, conectivos, argumentação, diagramas lógicos e Matemática Financeira"}, {"dia": "33", "data": "20/02/2027", "titulo": "Dia 33 — Noções de Informática I", "ementa": "Hardware/software/periféricos, Windows 11, Microsoft 365, Google Workspace e armazenamento em nuvem"}, {"dia": "34", "data": "22/02/2027", "titulo": "Dia 34 — Noções de Informática II", "ementa": "Redes, internet/intranet, navegadores, e-mail, segurança da informação (vírus, golpes, 2FA, backup) e IA generativa"}, {"dia": "35", "data": "24/02/2027", "titulo": "Dia 35 — Simulado Temático Básicos (40 itens)", "ementa": "Bateria fechada de Língua Portuguesa, RLM e Noções de Informática no padrão Quadrix"}, {"dia": "36", "data": "26/02/2027", "titulo": "Dia 36 — Atualidades para Discursiva (Eixos 1 a 3)", "ementa": "Política nacional/internacional, Economia e Sociedade/Cultura + treino de estruturação de tese e argumentos"}, {"dia": "37", "data": "28/02/2027", "titulo": "Dia 37 — Atualidades para Discursiva (Eixos 4 e 5)", "ementa": "Meio Ambiente e Tecnologia/Inovação + revisão geral de Português para evitar descontos em DLP"}, {"dia": "38", "data": "02/03/2027", "titulo": "Dia 38 — PROVA SIMULADA COMPLETA (120 itens + Discursiva)", "ementa": "Simuladão completo cronometrado: 40 Básicos + 30 Complementares + 50 Específicos + Redação"}, {"dia": "39", "data": "04/03/2027", "titulo": "Dia 39 — Correção Cirúrgica do Simuladão", "ementa": "Análise item a item dos erros e marcações em branco, cálculo da nota líquida e revisão dos pontos fracos"}, {"dia": "40", "data": "06/03/2027", "titulo": "Dia 40 — Revisão Leve de Véspera", "ementa": "Prazos da legislação, macetes de Redação Oficial/Arquivologia e checklist final para a prova de 07/03/2027"}];
 
-    const SESSIONS_DB = {
-      "1": DEFAULT_SESSION
-    };
+    const DIA_1_QUESTOES = [
+      {
+        id: 1,
+        disciplina: "Princípios Constitucionais (Art. 37 CF/88)",
+        enunciado: "Os princípios constitucionais expressos da Administração Pública — legalidade, impessoalidade, moralidade, publicidade e eficiência — aplicam-se exclusivamente à administração direta da União, dos Estados, do Distrito Federal e dos Municípios, não alcançando as autarquias profissionais.",
+        gabarito: "E",
+        comentario: "ERRADO. Conforme o caput do art. 37 da Constituição Federal de 1988, os princípios da Administração Pública (LIMPE) obedecem-se obrigatoriamente pela administração pública direta e indireta de qualquer dos Poderes da União, dos Estados, do Distrito Federal e dos Municípios — o que inclui as autarquias, como o CONFEF e os CREFs."
+      },
+      {
+        id: 2,
+        disciplina: "Princípio da Legalidade",
+        enunciado: "Enquanto na esfera privada o particular pode fazer tudo o que a lei não proíbe, na Administração Pública o princípio da legalidade estrita determina que o agente público somente pode atuar quando houver autorização ou determinação legal.",
+        gabarito: "C",
+        comentario: "CERTO. Trata-se da clássica distinção entre autonomia da vontade (direito privado) e legalidade administrativa estrita (art. 37, caput, da CF/88): o gestor público só pode agir conforme previsto em lei."
+      },
+      {
+        id: 3,
+        disciplina: "Princípio da Impessoalidade",
+        enunciado: "A vedação constitucional à promoção pessoal de autoridades ou servidores públicos em publicidades de atos, programas, obras, serviços e campanhas dos órgãos públicos decorre diretamente do princípio da impessoalidade.",
+        gabarito: "C",
+        comentario: "CERTO. Conforme o art. 37, § 1º, da CF/88, a publicidade oficial deve ter caráter educativo, informativo ou de orientação social, dela não podendo constar nomes, símbolos ou imagens que caracterizem promoção pessoal, sob pena de violação à impessoalidade."
+      },
+      {
+        id: 4,
+        disciplina: "Princípio da Moralidade",
+        enunciado: "O cumprimento formal e literal da lei pelo agente público é suficiente para satisfazer o princípio da moralidade administrativa, sendo vedado ao controle judicial invalidar ato legal sob o fundamento de desvio ético ou desonestidade.",
+        gabarito: "E",
+        comentario: "ERRADO. A moralidade administrativa possui autonomia jurídica no art. 37 da CF/88 e exige atuação segundo padrões éticos de probidade, boa-fé e lealdade institucional. Um ato pode aparentar legalidade formal e ainda assim ser nulo por ofensa à moralidade."
+      },
+      {
+        id: 5,
+        disciplina: "Princípio da Publicidade",
+        enunciado: "O princípio da publicidade exige a divulgação oficial dos atos administrativos como requisito de transparência e controle social, admitindo-se exceções constitucionais apenas quando o sigilo for imprescindível à segurança da sociedade e do Estado ou à proteção da intimidade.",
+        gabarito: "C",
+        comentario: "CERTO. A publicidade é a regra geral na Administração Pública (art. 37, caput, e art. 5º, XXXIII e LX, da CF/88), comportando restrição apenas nas hipóteses constitucionalmente protegidas de sigilo."
+      },
+      {
+        id: 6,
+        disciplina: "Princípio da Eficiência",
+        enunciado: "O princípio da eficiência, introduzido expressamente no caput do art. 37 da Constituição Federal pela Emenda Constitucional nº 19/1998, impõe ao agente público a busca pelo melhor desempenho funcional e à Administração a racionalização e qualidade dos serviços prestados.",
+        gabarito: "C",
+        comentario: "CERTO. A EC nº 19/1998 inseriu expressamente a eficiência no rol do art. 37 da CF/88, exigindo produtividade, economicidade, celeridade e resultados satisfatórios ao cidadão."
+      },
+      {
+        id: 7,
+        disciplina: "Ética no Setor Público",
+        enunciado: "Na função pública, a conduta ética do servidor ou empregado de conselho profissional limita-se ao cumprimento da jornada de trabalho e das metas técnicas, não abrangendo a cortesia no atendimento nem a preservação da imagem institucional.",
+        gabarito: "E",
+        comentario: "ERRADO. A ética no setor público abrange tanto o rigor técnico e a probidade quanto o decoro, a urbanidade, a cortesia no atendimento ao cidadão e o zelo pela credibilidade e imagem da instituição pública."
+      },
+      {
+        id: 8,
+        disciplina: "Ética e Conduta Profissional",
+        enunciado: "O servidor ou empregado público deve abster-se de utilizar o cargo, função ou informações privilegiadas obtidas em razão do trabalho para obter favorecimento para si ou para terceiros, ainda que tal conduta não cause prejuízo financeiro direto aos cofres da entidade.",
+        gabarito: "C",
+        comentario: "CERTO. A vedação ao conflito de interesses e ao uso de informações privilegiadas em benefício próprio ou de terceiros é dever ético fundamental na função pública, independentemente de dano patrimonial."
+      },
+      {
+        id: 9,
+        disciplina: "CF/88 — Concurso e Cargos (Art. 37)",
+        enunciado: "Nos termos do art. 37, II, da Constituição Federal, a investidura em cargo ou emprego público depende de aprovação prévia em concurso público de provas ou de provas e títulos, ressalvadas as nomeações para cargo em comissão declarado em lei de livre nomeação e exoneração.",
+        gabarito: "C",
+        comentario: "CERTO. Literalidade do art. 37, II, da CF/88, regra plenamente aplicável aos conselhos de fiscalização profissional (STF, ADI 1.717)."
+      },
+      {
+        id: 10,
+        disciplina: "CF/88 — Responsabilidade Civil (Art. 37, § 6º)",
+        enunciado: "As pessoas jurídicas de direito público responderão pelos danos que seus agentes, nessa qualidade, causarem a terceiros, assegurado o direito de regresso contra o responsável apenas nos casos de dolo, excluída a hipótese de culpa.",
+        gabarito: "E",
+        comentario: "ERRADO. Conforme o art. 37, § 6º, da CF/88, a responsabilidade do Estado/autarquia é objetiva, mas o direito de regresso contra o agente causador do dano cabe nos casos de dolo OU culpa (responsabilidade subjetiva do agente)."
+      }
+    ];
+
+    const SESSIONS_DB = {};
+    CRONOGRAMA_META.forEach(item => {
+      SESSIONS_DB[item.dia] = {
+        dia: item.dia,
+        titulo: item.titulo,
+        data: item.data,
+        ementa: item.ementa,
+        questoes: item.dia === "1" ? DIA_1_QUESTOES : []
+      };
+    });
+
+    // Mescla pacotes salvos localmente pelo aluno
+    function loadCustomPacksFromStorage() {
+      try {
+        const custom = JSON.parse(localStorage.getItem("confef_custom_packs_v1") || "{}");
+        Object.entries(custom).forEach(([k, val]) => {
+          if (val && Array.isArray(val.questoes) && val.questoes.length > 0) {
+            SESSIONS_DB[k] = { ...SESSIONS_DB[k], ...val };
+          }
+        });
+      } catch (_) {}
+    }
+
+    function parseBrDate(str) {
+      const [d, m, y] = str.split("/").map(Number);
+      return new Date(y, m - 1, d);
+    }
+
+    function findActiveDayByDate() {
+      const now = new Date();
+      const todayMidnight = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      // Procura a data exata de hoje ou a próxima aula futura mais próxima
+      for (const item of CRONOGRAMA_META) {
+        const itemDate = parseBrDate(item.data);
+        if (itemDate >= todayMidnight) {
+          return item.dia;
+        }
+      }
+      return "1";
+    }
 
     let currentDayKey = "1";
-    let session = JSON.parse(JSON.stringify(SESSIONS_DB["1"]));
+    let session = null;
     let answers = {};
     let flagged = {};
     let currentIdx = 0;
@@ -1421,17 +1495,36 @@
       return JSON.parse(decodeURIComponent(escape(atob(str))));
     }
 
-    function initFromUrl() {
+    function populateDayDropdown() {
+      const sel = document.getElementById("daySelectDropdown");
+      sel.innerHTML = CRONOGRAMA_META.map(item => {
+        const hasQ = SESSIONS_DB[item.dia] && SESSIONS_DB[item.dia].questoes.length > 0;
+        const statusIcon = hasQ ? "✅" : "⏳";
+        return `<option value="${item.dia}">${statusIcon} ${item.data} — ${item.titulo}</option>`;
+      }).join("");
+      sel.value = currentDayKey;
+    }
+
+    function selectDayFromDropdown(dayKey) {
+      if (!SESSIONS_DB[dayKey]) return;
+      currentDayKey = dayKey;
+      session = JSON.parse(JSON.stringify(SESSIONS_DB[dayKey]));
+      window.history.replaceState(null, "", `#dia=${dayKey}`);
+      renderLobby();
+    }
+
+    function initApp() {
+      loadCustomPacksFromStorage();
       const hash = window.location.hash || "";
       const params = new URLSearchParams(window.location.search);
 
-      // 1. Suporte a link curto de revisão: #rev=dia:1|ans:CECEB...
+      // 1. Link curto de revisão: #rev=dia:1|ans:ECCECCECEE
       if (hash.startsWith("#rev=")) {
         try {
           const rawRev = decodeURIComponent(hash.slice(5));
           const parts = Object.fromEntries(rawRev.split("|").map(p => p.split(":")));
           const dayKey = parts.dia || "1";
-          if (SESSIONS_DB[dayKey]) {
+          if (SESSIONS_DB[dayKey] && SESSIONS_DB[dayKey].questoes.length > 0) {
             currentDayKey = dayKey;
             session = JSON.parse(JSON.stringify(SESSIONS_DB[dayKey]));
             const ansStr = parts.ans || "";
@@ -1453,23 +1546,20 @@
         } catch (_) {}
       }
 
-      // 2. Suporte a link curto de aula: #dia=1
+      // 2. Link curto de dia: #dia=2
       if (hash.startsWith("#dia=")) {
         const dayKey = hash.slice(5).trim();
         if (SESSIONS_DB[dayKey]) {
           currentDayKey = dayKey;
-          session = JSON.parse(JSON.stringify(SESSIONS_DB[dayKey]));
-          document.getElementById("lobbyStatusBadge").textContent = `🎯 Aula ${dayKey.padStart(2, "0")} Carregada`;
+        } else {
+          currentDayKey = findActiveDayByDate();
         }
       } else {
-        // 3. Seleção automática pela data atual se corresponder a alguma aula salva
-        const todayStr = new Date().toLocaleDateString("pt-BR");
-        const foundEntry = Object.entries(SESSIONS_DB).find(([k, s]) => s.data === todayStr);
-        if (foundEntry) {
-          currentDayKey = foundEntry[0];
-          session = JSON.parse(JSON.stringify(foundEntry[1]));
-        }
+        // 3. Seleção automática pela data de hoje (ou próxima aula do cronograma)
+        currentDayKey = findActiveDayByDate();
       }
+
+      session = JSON.parse(JSON.stringify(SESSIONS_DB[currentDayKey]));
 
       // 4. Suporte opcional a ?sessao=
       const raw = params.get("sessao");
@@ -1478,7 +1568,6 @@
           const parsed = decodeCompact(raw);
           if (parsed && Array.isArray(parsed.questoes) && parsed.questoes.length > 0) {
             session = parsed;
-            document.getElementById("lobbyStatusBadge").textContent = "📥 Simulado Carregado da Aula";
           }
         } catch (_) {}
       }
@@ -1489,20 +1578,43 @@
     function renderLobby() {
       started = false;
       clearInterval(timerInterval);
+      populateDayDropdown();
+
       document.getElementById("lobbyScreen").classList.remove("hidden");
       document.getElementById("examScreen").classList.add("hidden");
       document.getElementById("timerPill").classList.add("hidden");
       document.getElementById("lobbyBtn").classList.add("hidden");
 
-      document.getElementById("sessionTitle").textContent = session.titulo || "Plataforma de Simulados CONFEF 2027";
-      document.getElementById("lobbyTitle").textContent = session.titulo || "Simulado CONFEF 2027";
-      document.getElementById("lobbyDate").textContent = session.data || new Date().toLocaleDateString("pt-BR");
-      document.getElementById("lobbyCount").textContent = `${session.questoes.length} Itens (Certo / Errado)`;
+      const hasQuestions = session.questoes && session.questoes.length > 0;
+      const badgeEl = document.getElementById("lobbyStatusBadge");
+      const startBtn = document.getElementById("startExamBtn");
 
-      const uniqueTopics = [...new Set(session.questoes.map(q => q.disciplina))];
-      document.getElementById("lobbyTopicsList").innerHTML = uniqueTopics
-        .map(t => `<span class="topic-chip">${t}</span>`)
-        .join("");
+      document.getElementById("sessionTitle").textContent = session.titulo;
+      document.getElementById("lobbyTitle").textContent = session.titulo;
+      document.getElementById("lobbyDate").textContent = session.data;
+
+      if (hasQuestions) {
+        badgeEl.className = "hero-badge";
+        badgeEl.textContent = "🎯 Simulado Liberado e Pronto para Início";
+        document.getElementById("lobbyCount").textContent = `${session.questoes.length} Itens (Certo / Errado)`;
+        document.getElementById("lobbySubtitle").innerHTML = `Avaliação objetiva no padrão <strong>Certo / Errado</strong> da banca Quadrix. Leia as instruções abaixo e clique em iniciar quando estiver pronto — o cronômetro começa somente após o clique.`;
+        startBtn.disabled = false;
+        startBtn.textContent = "🚀 Iniciar Simulado Agora";
+
+        const uniqueTopics = [...new Set(session.questoes.map(q => q.disciplina))];
+        document.getElementById("lobbyTopicsList").innerHTML = uniqueTopics
+          .map(t => `<span class="topic-chip">${t}</span>`)
+          .join("");
+      } else {
+        badgeEl.className = "hero-badge pending";
+        badgeEl.textContent = "⏳ Aula Agendada — Aguardando Bateria de Questões";
+        document.getElementById("lobbyCount").textContent = "10 a 50 Itens (Pós-Aula)";
+        document.getElementById("lobbySubtitle").innerHTML = `Esta aula está agendada para <strong>${session.data}</strong>. Assim que concluirmos a aula do dia no caderno <strong>CONFEF 2027</strong>, cole o pacote de questões clicando em <strong>📥 Carregar Pacote</strong> no topo para liberar o simulado.`;
+        startBtn.disabled = true;
+        startBtn.textContent = "🔒 Aguardando Questões da Aula";
+
+        document.getElementById("lobbyTopicsList").innerHTML = `<span class="topic-chip">${session.ementa || session.titulo}</span>`;
+      }
 
       renderHistory("lobbyHistoryList");
     }
@@ -1536,6 +1648,7 @@
     }
 
     function startExam() {
+      if (!session.questoes || session.questoes.length === 0) return;
       syncSettingsFromLobby();
       started = true;
       finished = false;
@@ -1959,26 +2072,36 @@
         }
         const parsed = JSON.parse(jsonStr);
         if (!parsed.questoes || !Array.isArray(parsed.questoes)) throw new Error("Inválido");
-        session = parsed;
+
+        // Identifica a qual dia pertence (pela propriedade dia, data ou dia atualmente selecionado)
+        const matched = CRONOGRAMA_META.find(m => m.dia === String(parsed.dia) || m.data === parsed.data);
+        const targetKey = matched ? matched.dia : currentDayKey;
+
+        SESSIONS_DB[targetKey] = { ...SESSIONS_DB[targetKey], ...parsed, dia: targetKey };
+        const custom = JSON.parse(localStorage.getItem("confef_custom_packs_v1") || "{}");
+        custom[targetKey] = SESSIONS_DB[targetKey];
+        localStorage.setItem("confef_custom_packs_v1", JSON.stringify(custom));
+
+        currentDayKey = targetKey;
+        session = JSON.parse(JSON.stringify(SESSIONS_DB[targetKey]));
         answers = {};
         flagged = {};
         finished = false;
         started = false;
-        document.getElementById("lobbyStatusBadge").textContent = "📥 Novo Pacote Carregado";
         closeImportModal();
         renderLobby();
-        showToast("✅ Pacote carregado na Capa Inicial!");
+        showToast("✅ Pacote salvo e liberado na Capa Inicial!");
       } catch (e) {
-        alert("Não foi possível ler o pacote. Verifique se colou o link ou o JSON completo.");
+        alert("Não foi possível ler o pacote. Verifique se colou o JSON completo.");
       }
     }
 
     function copyShareLink() {
       const baseUrl = window.location.origin + window.location.pathname;
-      const fullUrl = SESSIONS_DB[currentDayKey] ? `${baseUrl}#dia=${currentDayKey}` : `${baseUrl}?sessao=${encodeCompact(session)}`;
+      const fullUrl = `${baseUrl}#dia=${currentDayKey}`;
       document.getElementById("importInput").value = fullUrl;
       navigator.clipboard?.writeText(fullUrl);
-      showToast("🔗 Link curto do simulado copiado!");
+      showToast("🔗 Link curto da aula copiado!");
     }
 
     function toggleTheme() {
@@ -2006,7 +2129,7 @@
       else if (e.key === "ArrowLeft") prevQuestion();
     });
 
-    initFromUrl();
+    initApp();
   </script>
 </body>
 </html>
