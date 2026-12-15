@@ -3,444 +3,1131 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Simulado CONFEF 2027 — Banca Quadrix</title>
+  <title>CONFEF 2027 • Plataforma de Simulados Quadrix</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #f4f6fa;
+      --bg: #f1f5f9;
+      --bg-gradient: radial-gradient(circle at top right, rgba(37, 99, 235, 0.06), transparent 40%),
+                     radial-gradient(circle at bottom left, rgba(16, 185, 129, 0.05), transparent 40%);
       --surface: #ffffff;
-      --surface-alt: #f8fafc;
+      --surface-2: #f8fafc;
+      --surface-3: #f1f5f9;
       --text: #0f172a;
-      --muted: #475569;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
       --border: #e2e8f0;
-      --primary: #1d4ed8;
-      --primary-hover: #1e40af;
-      --primary-soft: #eff6ff;
-      --success: #15803d;
-      --success-soft: #f0fdf4;
-      --danger: #b91c1c;
-      --danger-soft: #fef2f2;
-      --warning: #b45309;
-      --warning-soft: #fffbeb;
-      --radius: 12px;
-      --shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+      --border-strong: #cbd5e1;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --primary-soft: rgba(37, 99, 235, 0.1);
+      --primary-glow: rgba(37, 99, 235, 0.22);
+      --success: #16a34a;
+      --success-soft: rgba(22, 163, 74, 0.12);
+      --danger: #dc2626;
+      --danger-soft: rgba(220, 38, 38, 0.12);
+      --warning: #d97706;
+      --warning-soft: rgba(217, 119, 6, 0.12);
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 10px 30px -5px rgba(15, 23, 42, 0.07);
+      --shadow-lg: 0 20px 40px -10px rgba(15, 23, 42, 0.12);
     }
 
     [data-theme="dark"] {
-      --bg: #0b1120;
-      --surface: #111827;
-      --surface-alt: #1e293b;
-      --text: #f1f5f9;
-      --muted: #94a3b8;
-      --border: #334155;
+      --bg: #070b14;
+      --bg-gradient: radial-gradient(circle at top right, rgba(59, 130, 246, 0.14), transparent 45%),
+                     radial-gradient(circle at bottom left, rgba(16, 185, 129, 0.08), transparent 45%);
+      --surface: #0f172a;
+      --surface-2: #162033;
+      --surface-3: #1e293b;
+      --text: #f8fafc;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --border: #1e293b;
+      --border-strong: #334155;
       --primary: #3b82f6;
       --primary-hover: #60a5fa;
-      --primary-soft: rgba(59, 130, 246, 0.15);
+      --primary-soft: rgba(59, 130, 246, 0.16);
+      --primary-glow: rgba(59, 130, 246, 0.3);
       --success: #22c55e;
-      --success-soft: rgba(34, 197, 94, 0.14);
+      --success-soft: rgba(34, 197, 94, 0.15);
       --danger: #f87171;
-      --danger-soft: rgba(248, 113, 113, 0.14);
+      --danger-soft: rgba(248, 113, 113, 0.15);
       --warning: #fbbf24;
-      --warning-soft: rgba(251, 191, 36, 0.14);
-      --shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
+      --warning-soft: rgba(251, 191, 36, 0.15);
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.3);
+      --shadow-md: 0 10px 30px -5px rgba(0, 0, 0, 0.45);
+      --shadow-lg: 0 20px 45px -10px rgba(0, 0, 0, 0.65);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
+
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      background-image: var(--bg-gradient);
+      background-attachment: fixed;
       color: var(--text);
-      line-height: 1.55;
-      padding-bottom: 48px;
+      line-height: 1.6;
+      min-height: 100vh;
+      padding-bottom: 64px;
+      -webkit-font-smoothing: antialiased;
     }
 
-    header {
-      background: var(--surface);
-      border-bottom: 1px solid var(--border);
+    /* Topbar Glassmorphism */
+    .topbar {
       position: sticky;
       top: 0;
-      z-index: 20;
-      padding: 14px 20px;
+      z-index: 40;
+      background: color-mix(in srgb, var(--surface) 84%, transparent);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
     }
-    .header-inner {
-      max-width: 960px;
+
+    .topbar-inner {
+      max-width: 1180px;
       margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .logo-mark {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #2563eb, #1d4ed8);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 16px;
+      letter-spacing: -0.03em;
+      box-shadow: 0 6px 16px var(--primary-glow);
+      flex-shrink: 0;
+    }
+
+    .brand-titles {
+      min-width: 0;
+    }
+
+    .brand-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--primary);
+      margin-bottom: 2px;
+    }
+
+    .brand-titles h1 {
+      font-size: 16px;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .topbar-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .timer-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .timer-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--success);
+      animation: pulse 1.8s infinite;
+    }
+
+    .timer-dot.paused {
+      background: var(--text-muted);
+      animation: none;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.85); }
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 9px 15px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+      user-select: none;
+    }
+
+    .btn:hover {
+      border-color: var(--border-strong);
+      background: var(--surface-2);
+      transform: translateY(-1px);
+    }
+
+    .btn:active { transform: translateY(0); }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+      box-shadow: 0 4px 12px var(--primary-glow);
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+      border-color: var(--primary-hover);
+    }
+
+    .btn-success {
+      background: var(--success);
+      color: #fff;
+      border-color: var(--success);
+    }
+
+    .btn-success:hover {
+      filter: brightness(1.06);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      border-color: transparent;
+      color: var(--text-secondary);
+    }
+
+    .btn-ghost:hover {
+      background: var(--surface-2);
+      color: var(--text);
+    }
+
+    .btn-sm { padding: 6px 11px; font-size: 12px; }
+
+    /* Main Container */
+    .wrapper {
+      max-width: 1180px;
+      margin: 24px auto 0;
+      padding: 0 20px;
+    }
+
+    /* Config Strip */
+    .config-bar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 16px 20px;
+      box-shadow: var(--shadow-sm);
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 14px;
+      margin-bottom: 20px;
     }
-    .brand { display: flex; align-items: center; gap: 10px; }
-    .badge {
-      background: var(--primary);
-      color: #fff;
-      font-weight: 700;
-      font-size: 12px;
-      padding: 4px 10px;
-      border-radius: 999px;
-      letter-spacing: 0.03em;
-    }
-    .brand h1 { font-size: 17px; font-weight: 700; }
-    .brand p { font-size: 12px; color: var(--muted); }
 
-    .header-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-    button, select {
+    .config-fields {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .control-group {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .control-group label {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+    }
+
+    select {
       font-family: inherit;
       font-size: 13px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
+      font-weight: 500;
       padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
       cursor: pointer;
-      transition: 0.15s ease;
-    }
-    button:hover { border-color: var(--primary); }
-    button.primary {
-      background: var(--primary);
-      color: #fff;
-      border-color: var(--primary);
-      font-weight: 600;
-    }
-    button.primary:hover { background: var(--primary-hover); }
-    button.success {
-      background: var(--success);
-      color: #fff;
-      border-color: var(--success);
-      font-weight: 600;
+      outline: none;
     }
 
-    .container { max-width: 960px; margin: 24px auto; padding: 0 16px; }
+    select:focus { border-color: var(--primary); }
+
+    .toggle-switch {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      cursor: pointer;
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+    }
+
+    .toggle-switch input { accent-color: var(--primary); width: 15px; height: 15px; cursor: pointer; }
+
+    /* Progress Bar */
+    .progress-wrap {
+      margin-bottom: 20px;
+    }
+
+    .progress-header {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-bottom: 6px;
+    }
+
+    .progress-track {
+      height: 8px;
+      background: var(--surface-3);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--primary), #60a5fa);
+      border-radius: 999px;
+      transition: width 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    /* Split Workspace Grid */
+    .workspace {
+      display: grid;
+      grid-template-columns: 1fr 310px;
+      gap: 20px;
+      align-items: start;
+    }
+
+    @media (max-width: 920px) {
+      .workspace { grid-template-columns: 1fr; }
+    }
 
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: var(--radius);
-      box-shadow: var(--shadow);
-      padding: 20px;
-      margin-bottom: 18px;
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md);
+      padding: 24px;
     }
 
-    .toolbar {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-      gap: 12px;
-      align-items: end;
+    /* Question Card Animation */
+    .q-animate {
+      animation: fadeSlide 0.22s ease-out;
     }
-    .field label {
-      display: block;
-      font-size: 11px;
-      font-weight: 700;
-      text-transform: uppercase;
-      color: var(--muted);
-      margin-bottom: 4px;
-    }
-    .field select, .field input { width: 100%; }
 
-    .stats-strip {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
-      gap: 10px;
-      margin-top: 14px;
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
     }
-    .stat-box {
-      background: var(--surface-alt);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px 12px;
-      text-align: center;
-    }
-    .stat-box span { display: block; font-size: 11px; color: var(--muted); }
-    .stat-box strong { font-size: 18px; font-weight: 700; }
 
-    .nav-pills {
+    .q-header {
       display: flex;
+      justify-content: space-between;
+      align-items: center;
       flex-wrap: wrap;
-      gap: 6px;
-      margin-bottom: 16px;
+      gap: 10px;
+      padding-bottom: 16px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--border);
     }
-    .pill {
+
+    .q-number-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .q-number-badge span {
+      background: var(--primary-soft);
+      color: var(--primary);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+    }
+
+    .topic-chip {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+
+    .q-text {
+      font-size: 16.5px;
+      font-weight: 500;
+      line-height: 1.7;
+      color: var(--text);
+      margin-bottom: 24px;
+    }
+
+    /* Answer Choices */
+    .choices {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    @media (max-width: 520px) {
+      .choices { grid-template-columns: 1fr; }
+    }
+
+    .choice-card {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 16px 18px;
+      border-radius: var(--radius-md);
+      border: 2px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.16s ease;
+    }
+
+    .choice-card:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: var(--surface);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .choice-key {
       width: 36px;
       height: 36px;
-      border-radius: 8px;
+      border-radius: 10px;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-weight: 700;
-      font-size: 13px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-    }
-    .pill.active { border: 2px solid var(--primary); }
-    .pill.answered { background: var(--primary-soft); color: var(--primary); border-color: var(--primary); }
-    .pill.correct { background: var(--success-soft); color: var(--success); border-color: var(--success); }
-    .pill.wrong { background: var(--danger-soft); color: var(--danger); border-color: var(--danger); }
-    .pill.blank { background: var(--warning-soft); color: var(--warning); border-color: var(--warning); }
-
-    .q-meta {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 12px;
-      font-size: 12px;
-      color: var(--muted);
-    }
-    .q-topic {
-      background: var(--primary-soft);
-      color: var(--primary);
-      font-weight: 600;
-      padding: 4px 10px;
-      border-radius: 999px;
-    }
-    .q-statement {
-      font-size: 16px;
-      font-weight: 500;
-      margin-bottom: 18px;
-    }
-
-    .options-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-      gap: 10px;
-    }
-    .opt-btn {
-      padding: 14px;
+      font-weight: 800;
       font-size: 15px;
-      font-weight: 700;
-      text-align: center;
-      border-radius: 10px;
-      border: 2px solid var(--border);
-      background: var(--surface-alt);
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      flex-shrink: 0;
+      transition: all 0.16s ease;
     }
-    .opt-btn.selected {
+
+    .choice-label {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .choice-label strong { font-size: 15px; font-weight: 700; }
+    .choice-label span { font-size: 12px; color: var(--text-muted); }
+
+    .choice-card.selected {
       border-color: var(--primary);
       background: var(--primary-soft);
-      color: var(--primary);
     }
-    .opt-btn.is-correct {
+
+    .choice-card.selected .choice-key {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .choice-card.correct-ans {
       border-color: var(--success);
       background: var(--success-soft);
-      color: var(--success);
     }
-    .opt-btn.is-wrong {
+
+    .choice-card.correct-ans .choice-key {
+      background: var(--success);
+      color: #fff;
+      border-color: var(--success);
+    }
+
+    .choice-card.wrong-ans {
       border-color: var(--danger);
       background: var(--danger-soft);
-      color: var(--danger);
     }
 
-    .rationale {
-      margin-top: 16px;
-      padding: 14px;
-      border-radius: 10px;
-      border-left: 4px solid var(--primary);
-      background: var(--surface-alt);
+    .choice-card.wrong-ans .choice-key {
+      background: var(--danger);
+      color: #fff;
+      border-color: var(--danger);
+    }
+
+    /* Explanation Box */
+    .explanation-box {
+      margin-top: 20px;
+      padding: 18px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      animation: fadeSlide 0.25s ease;
+    }
+
+    .explanation-box.ok {
+      border-color: color-mix(in srgb, var(--success) 45%, transparent);
+      background: var(--success-soft);
+    }
+
+    .explanation-box.err {
+      border-color: color-mix(in srgb, var(--danger) 45%, transparent);
+      background: var(--danger-soft);
+    }
+
+    .explanation-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 13.5px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .explanation-body {
       font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.65;
     }
-    .rationale.ok { border-left-color: var(--success); background: var(--success-soft); }
-    .rationale.err { border-left-color: var(--danger); background: var(--danger-soft); }
 
-    .q-footer {
+    /* Question Footer */
+    .q-actions {
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
       gap: 10px;
-      margin-top: 18px;
-      padding-top: 14px;
+      margin-top: 24px;
+      padding-top: 18px;
       border-top: 1px solid var(--border);
     }
 
-    .notebook-card {
-      border: 2px solid var(--primary);
-      background: var(--primary-soft);
-      border-radius: 12px;
-      padding: 16px;
-      margin: 16px 0;
-    }
-    .notebook-card h3 { font-size: 15px; margin-bottom: 6px; color: var(--primary); }
-    .notebook-summary {
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 12.5px;
-      background: var(--surface);
-      padding: 12px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      white-space: pre-wrap;
-      margin: 10px 0;
+    .shortcuts-hint {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      margin-top: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
     }
 
-    .history-item {
+    kbd {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      padding: 2px 6px;
+      border-radius: 5px;
+      background: var(--surface-2);
+      border: 1px solid var(--border-strong);
+      color: var(--text);
+    }
+
+    /* Sidebar Answer Sheet */
+    .sidebar-card {
+      position: sticky;
+      top: 84px;
+    }
+
+    .sidebar-title {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .grid-pills {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .nav-pill {
+      position: relative;
+      height: 40px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .nav-pill:hover { border-color: var(--primary); }
+    .nav-pill.active {
+      outline: 2px solid var(--primary);
+      outline-offset: 2px;
+    }
+
+    .nav-pill.answered {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .nav-pill.correct {
+      background: var(--success-soft);
+      border-color: var(--success);
+      color: var(--success);
+    }
+
+    .nav-pill.wrong {
+      background: var(--danger-soft);
+      border-color: var(--danger);
+      color: var(--danger);
+    }
+
+    .nav-pill.blank {
+      background: var(--warning-soft);
+      border-color: var(--warning);
+      color: var(--warning);
+    }
+
+    .flag-dot {
+      position: absolute;
+      top: -3px;
+      right: -3px;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--warning);
+      border: 2px solid var(--surface);
+    }
+
+    .legend-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      font-size: 11.5px;
+      color: var(--text-muted);
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    .legend-item { display: flex; align-items: center; gap: 6px; }
+    .dot { width: 10px; height: 10px; border-radius: 3px; }
+
+    /* Results Dashboard */
+    .results-panel {
+      margin-bottom: 24px;
+      border: 1px solid color-mix(in srgb, var(--primary) 35%, var(--border));
+      animation: fadeSlide 0.3s ease;
+    }
+
+    .results-top {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 24px;
+      align-items: center;
+      margin-bottom: 22px;
+    }
+
+    @media (max-width: 680px) {
+      .results-top { grid-template-columns: 1fr; text-align: center; }
+    }
+
+    .score-ring-wrap {
+      position: relative;
+      width: 132px;
+      height: 132px;
+      margin: 0 auto;
+    }
+
+    .score-ring-text {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .score-ring-text strong { font-size: 24px; font-weight: 800; line-height: 1.1; }
+    .score-ring-text span { font-size: 11px; font-weight: 600; color: var(--text-muted); text-transform: uppercase; }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      gap: 12px;
+    }
+
+    .kpi-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px;
+    }
+
+    .kpi-card span {
+      display: block;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+
+    .kpi-card strong {
+      display: block;
+      font-size: 22px;
+      font-weight: 800;
+      margin-top: 4px;
+    }
+
+    /* Topic Breakdown */
+    .topic-breakdown {
+      margin: 18px 0;
+      padding: 16px;
+      border-radius: var(--radius-md);
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+    }
+
+    .topic-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 13px;
+    }
+
+    .topic-row:last-child { border-bottom: none; }
+
+    .topic-bar-bg {
+      flex: 1;
+      max-width: 180px;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--surface-3);
+      overflow: hidden;
+    }
+
+    .topic-bar-fill {
+      height: 100%;
+      background: var(--primary);
+      border-radius: 999px;
+    }
+
+    /* Notebook Export Box (Fixes Overflow!) */
+    .notebook-box {
+      margin-top: 18px;
+      padding: 18px;
+      border-radius: var(--radius-md);
+      background: var(--primary-soft);
+      border: 1px solid color-mix(in srgb, var(--primary) 35%, transparent);
+    }
+
+    .notebook-box h3 {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 4px;
+    }
+
+    .notebook-preview {
+      margin: 12px 0;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      color: var(--text-secondary);
+      white-space: pre-wrap;
+      word-break: break-all;
+      overflow-wrap: anywhere;
+      max-height: 150px;
+      overflow-y: auto;
+    }
+
+    /* History Section */
+    .history-section { margin-top: 28px; }
+    .history-list { display: grid; gap: 12px; margin-top: 14px; }
+
+    .history-card {
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
-      gap: 10px;
-      padding: 12px;
+      gap: 14px;
+      padding: 16px 18px;
+      border-radius: var(--radius-md);
+      background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 10px;
-      margin-top: 8px;
-      background: var(--surface-alt);
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.15s ease;
     }
 
-    .modal-backdrop {
+    .history-card:hover { transform: translateY(-1px); border-color: var(--border-strong); }
+
+    .badge-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 600;
+    }
+
+    /* Modals & Toast */
+    .modal-overlay {
       position: fixed;
       inset: 0;
-      background: rgba(15, 23, 42, 0.65);
+      background: rgba(2, 6, 23, 0.7);
+      backdrop-filter: blur(4px);
       display: none;
       align-items: center;
       justify-content: center;
       padding: 16px;
-      z-index: 50;
+      z-index: 60;
     }
-    .modal-backdrop.open { display: flex; }
-    .modal {
+
+    .modal-overlay.open { display: flex; }
+
+    .modal-box {
       background: var(--surface);
-      border-radius: 14px;
-      max-width: 640px;
-      width: 100%;
-      padding: 20px;
       border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      max-width: 600px;
+      width: 100%;
+      padding: 24px;
+      box-shadow: var(--shadow-lg);
+      animation: fadeSlide 0.2s ease;
     }
+
     textarea {
       width: 100%;
       min-height: 140px;
-      margin: 10px 0;
-      padding: 10px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: var(--surface-alt);
+      margin: 12px 0;
+      padding: 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--surface-2);
       color: var(--text);
-      font-family: ui-monospace, monospace;
+      font-family: 'JetBrains Mono', monospace;
       font-size: 12px;
+      resize: vertical;
     }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: #0f172a;
+      color: #f8fafc;
+      border: 1px solid #334155;
+      padding: 12px 18px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: var(--shadow-lg);
+      transform: translateY(100px);
+      opacity: 0;
+      transition: all 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+      z-index: 80;
+    }
+
+    .toast.show { transform: translateY(0); opacity: 1; }
     .hidden { display: none !important; }
   </style>
 </head>
 <body>
-  <header>
-    <div class="header-inner">
-      <div class="brand">
-        <span class="badge">QUADRIX • CONFEF 2027</span>
-        <div>
-          <h1 id="sessionTitle">Simulado Diário — CONFEF 2027</h1>
-          <p id="sessionSubtitle">Carregado e pronto para resolução</p>
+
+  <!-- Topbar -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-group">
+        <div class="logo-mark">Q27</div>
+        <div class="brand-titles">
+          <div class="brand-kicker">Banca Quadrix • Concurso CONFEF 2027</div>
+          <h1 id="sessionTitle">Simulado Dia 01 — Legislação CONFEF/CREFs & Administração Pública</h1>
         </div>
       </div>
-      <div class="header-actions">
-        <button onclick="openImportModal()">📥 Carregar Pacote do Dia</button>
-        <button onclick="toggleTheme()">🌓 Tema</button>
+
+      <div class="topbar-controls">
+        <div class="timer-pill" title="Tempo decorrido">
+          <span id="timerDot" class="timer-dot"></span>
+          <span id="timerDisplay">00:00</span>
+        </div>
+        <button class="btn" onclick="openImportModal()">📥 Pacote do Dia</button>
+        <button class="btn" onclick="toggleTheme()" id="themeBtn">🌙 Escuro</button>
       </div>
     </div>
   </header>
 
-  <main class="container">
-    <section class="card">
-      <div class="toolbar">
-        <div class="field">
-          <label>Modo de Correção</label>
-          <select id="modeSelect" onchange="changeSettings()">
-            <option value="official">Quadrix Oficial (Nota ao Finalizar)</option>
-            <option value="practice">Treino Guiado (Feedback Imediato)</option>
+  <main class="wrapper">
+    <!-- Config & Action Strip -->
+    <section class="config-bar">
+      <div class="config-fields">
+        <div class="control-group">
+          <label>Modo de Resolução</label>
+          <select id="modeSelect" onchange="renderAll()">
+            <option value="official">Quadrix Oficial (Nota ao Final)</option>
+            <option value="practice">Treino Guiado (Gabarito na Hora)</option>
           </select>
         </div>
-        <div class="field">
-          <label>Fator de Penalidade (Edital CONFEF)</label>
-          <select id="penaltySelect" onchange="changeSettings()">
-            <option value="1">1 Errada anula 1 Certa (-1,00)</option>
-            <option value="0.5">1 Errada desconta 0,50 (-0,50)</option>
-            <option value="0">Sem penalidade (0,00)</option>
+        <div class="control-group">
+          <label>Critério de Pontuação</label>
+          <select id="penaltySelect" onchange="renderAll()">
+            <option value="1">Edital Oficial: 1 Errada anula 1 Certa (-1,00)</option>
+            <option value="0.5">Penalidade Parcial (-0,50)</option>
+            <option value="0">Sem Penalidade (0,00)</option>
           </select>
         </div>
-        <div class="field">
-          <label>Tempo de Prova</label>
-          <input type="text" id="timerDisplay" value="00:00" readonly />
-        </div>
-        <div class="field">
-          <button class="primary" style="width:100%" onclick="finishExam()">✅ Finalizar e Gerar Nota</button>
-        </div>
+        <label class="toggle-switch" title="Avança automaticamente para a próxima questão ao responder">
+          <input type="checkbox" id="autoNextCheck" />
+          <span>Avanço automático</span>
+        </label>
       </div>
 
-      <div class="stats-strip">
-        <div class="stat-box"><span>Total de Itens</span><strong id="statTotal">10</strong></div>
-        <div class="stat-box"><span>Respondidas</span><strong id="statAnswered">0</strong></div>
-        <div class="stat-box"><span>Em Branco</span><strong id="statBlank">10</strong></div>
-        <div class="stat-box"><span>Status</span><strong id="statStatus">Em andamento</strong></div>
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <button class="btn btn-primary" id="finishBtn" onclick="confirmFinish()">✅ Finalizar Simulado</button>
       </div>
     </section>
 
-    <section id="resultSection" class="card hidden">
-      <h2 style="font-size:18px; margin-bottom:10px;">📊 Boletim de Desempenho — CONFEF 2027</h2>
-      <div class="stats-strip">
-        <div class="stat-box"><span>Nota Líquida</span><strong id="resScore" style="color:var(--primary)">0,00</strong></div>
-        <div class="stat-box"><span>Certas</span><strong id="resCorrect" style="color:var(--success)">0</strong></div>
-        <div class="stat-box"><span>Erradas</span><strong id="resWrong" style="color:var(--danger)">0</strong></div>
-        <div class="stat-box"><span>Em Branco</span><strong id="resBlank" style="color:var(--warning)">0</strong></div>
-        <div class="stat-box"><span>Aproveitamento</span><strong id="resPct">0%</strong></div>
+    <!-- Progress Bar -->
+    <div class="progress-wrap">
+      <div class="progress-header">
+        <span id="progressLabel">Progresso: 0 de 10 itens respondidos</span>
+        <span id="progressPct">0%</span>
+      </div>
+      <div class="progress-track">
+        <div id="progressFill" class="progress-fill"></div>
+      </div>
+    </div>
+
+    <!-- Results Dashboard (Hidden until finished) -->
+    <section id="resultsPanel" class="card results-panel hidden">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:18px;">
+        <h2 style="font-size:18px; font-weight:800;">📊 Boletim Oficial de Desempenho</h2>
+        <span class="topic-chip" id="resDateBadge">Data: 15/12/2026</span>
       </div>
 
-      <div class="notebook-card">
-        <h3>📓 Resumo Formatado para o seu Notebook (CONFEF 2027)</h3>
-        <p style="font-size:13px; color:var(--muted);">Copie este cartão (que já inclui o link direto de revisão) e envie no chat para salvar no seu caderno:</p>
-        <div id="notebookOutput" class="notebook-summary"></div>
-        <div style="display:flex; gap:8px; flex-wrap:wrap;">
-          <button class="primary" onclick="copyNotebookReport()">📋 Copiar Resumo + Link de Revisão</button>
-          <button class="success" onclick="startReviewMode('wrong')">🔎 Revisar Apenas Erradas / Branco</button>
-          <button onclick="startReviewMode('all')">📖 Revisar Todas as Questões</button>
+      <div class="results-top">
+        <div class="score-ring-wrap">
+          <svg width="132" height="132" viewBox="0 0 132 132">
+            <circle cx="66" cy="66" r="56" fill="none" stroke="var(--border)" stroke-width="11" />
+            <circle id="scoreRingCircle" cx="66" cy="66" r="56" fill="none" stroke="var(--primary)" stroke-width="11"
+                    stroke-dasharray="351.86" stroke-dashoffset="351.86" stroke-linecap="round"
+                    transform="rotate(-90 66 66)" style="transition: stroke-dashoffset 0.8s ease;" />
+          </svg>
+          <div class="score-ring-text">
+            <strong id="ringScoreVal">0,00</strong>
+            <span>Nota Líquida</span>
+          </div>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <span>Acertos (+1,00)</span>
+            <strong id="kpiCorrect" style="color:var(--success)">0</strong>
+          </div>
+          <div class="kpi-card">
+            <span>Erros (-1,00)</span>
+            <strong id="kpiWrong" style="color:var(--danger)">0</strong>
+          </div>
+          <div class="kpi-card">
+            <span>Em Branco (0,00)</span>
+            <strong id="kpiBlank" style="color:var(--warning)">0</strong>
+          </div>
+          <div class="kpi-card">
+            <span>Aproveitamento</span>
+            <strong id="kpiPct" style="color:var(--primary)">0%</strong>
+          </div>
+          <div class="kpi-card">
+            <span>Tempo Total</span>
+            <strong id="kpiTime" style="font-size:18px; margin-top:7px;">00:00</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="topic-breakdown">
+        <div style="font-size:12px; font-weight:700; text-transform:uppercase; color:var(--text-muted); margin-bottom:8px;">
+          Desempenho por Tópico do Edital
+        </div>
+        <div id="topicBreakdownList"></div>
+      </div>
+
+      <div class="notebook-box">
+        <h3>📓 Exportar Resultado para o Caderno CONFEF 2027</h3>
+        <p style="font-size:13px; color:var(--text-secondary);">
+          Copie o cartão abaixo e cole no chat para salvar a aula no seu histórico individual do Notebook:
+        </p>
+        <div id="notebookOutput" class="notebook-preview"></div>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <button class="btn btn-primary" onclick="copyNotebookReport()">📋 Copiar Resumo + Link de Revisão</button>
+          <button class="btn btn-success" onclick="startReviewMode('wrong')">🔎 Revisar Erradas / Branco</button>
+          <button class="btn" onclick="startReviewMode('all')">📖 Revisar Todas</button>
         </div>
       </div>
     </section>
 
-    <section class="card">
-      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
-        <strong style="font-size:13px; color:var(--muted);">CARTÃO DE RESPOSTAS</strong>
-        <div id="reviewFilterBar" class="hidden" style="display:flex; gap:6px; flex-wrap:wrap;">
-          <button onclick="setFilter('all')">Todas</button>
-          <button onclick="setFilter('wrong')">Erradas</button>
-          <button onclick="setFilter('blank')">Em Branco</button>
-          <button onclick="setFilter('correct')">Certas</button>
-        </div>
-      </div>
-      <div id="navPills" class="nav-pills"></div>
+    <!-- Main Workspace: Question + Answer Sheet Sidebar -->
+    <div class="workspace">
+      <section class="card" id="questionCard">
+        <div id="questionContent"></div>
 
-      <div id="questionContainer"></div>
-
-      <div class="q-footer">
-        <div style="display:flex; gap:8px;">
-          <button onclick="prevQuestion()">← Anterior</button>
-          <button onclick="nextQuestion()">Próxima →</button>
+        <div class="q-actions">
+          <div style="display:flex; gap:8px;">
+            <button class="btn" onclick="prevQuestion()">← Anterior</button>
+            <button class="btn" onclick="nextQuestion()">Próxima →</button>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="btn btn-ghost" onclick="markAnswer('B')">⚪ Em Branco (B)</button>
+            <button class="btn btn-ghost" id="flagBtn" onclick="toggleFlag()">🚩 Marcar Dúvida (R)</button>
+          </div>
         </div>
-        <div style="display:flex; gap:8px;">
-          <button onclick="markAnswer('B')">Deixar em Branco (B)</button>
-          <button onclick="toggleMarkReview()">🚩 Marcar Revisão (R)</button>
-        </div>
-      </div>
-    </section>
 
-    <section class="card">
-      <div style="display:flex; justify-content:space-between; align-items:center;">
-        <h3 style="font-size:16px;">🗂️ Histórico de Simulados Realizados</h3>
-        <button onclick="clearHistory()" style="font-size:12px;">Limpar Histórico</button>
+        <div class="shortcuts-hint">
+          <span><kbd>C</kbd> Certo</span>
+          <span><kbd>E</kbd> Errado</span>
+          <span><kbd>B</kbd> Branco</span>
+          <span><kbd>R</kbd> Marcar dúvida</span>
+          <span><kbd>←</kbd> <kbd>→</kbd> Navegar</span>
+        </div>
+      </section>
+
+      <aside class="card sidebar-card">
+        <div class="sidebar-title">
+          <span>Cartão-Resposta</span>
+          <span id="sidebarCounter">0/10</span>
+        </div>
+
+        <div id="reviewFilters" class="hidden" style="display:flex; gap:4px; flex-wrap:wrap; margin-bottom:12px;">
+          <button class="btn btn-sm" onclick="setFilter('all')">Todas</button>
+          <button class="btn btn-sm" onclick="setFilter('wrong')">Erradas</button>
+          <button class="btn btn-sm" onclick="setFilter('blank')">Branco</button>
+          <button class="btn btn-sm" onclick="setFilter('correct')">Certas</button>
+        </div>
+
+        <div id="navPills" class="grid-pills"></div>
+
+        <div class="legend-list">
+          <div class="legend-item"><span class="dot" style="background:var(--primary)"></span> Respondida</div>
+          <div class="legend-item"><span class="dot" style="background:var(--warning)"></span> Dúvida / Branco</div>
+          <div class="legend-item"><span class="dot" style="background:var(--success)"></span> Acerto</div>
+          <div class="legend-item"><span class="dot" style="background:var(--danger)"></span> Erro</div>
+        </div>
+      </aside>
+    </div>
+
+    <!-- Local History -->
+    <section class="history-section">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+        <div>
+          <h2 style="font-size:17px; font-weight:800;">🗂️ Histórico Salvo neste Dispositivo</h2>
+          <p style="font-size:12.5px; color:var(--text-muted);">Cada simulado finalizado fica armazenado por aula para revisão rápida.</p>
+        </div>
+        <button class="btn btn-sm" onclick="clearHistory()">Limpar Histórico</button>
       </div>
-      <div id="historyList"></div>
+      <div id="historyList" class="history-list"></div>
     </section>
   </main>
 
-  <div id="importModal" class="modal-backdrop">
-    <div class="modal">
-      <h3 style="margin-bottom:6px;">📥 Carregar Pacote de Questões do Dia</h3>
-      <p style="font-size:13px; color:var(--muted);">Cole o código JSON ou o link gerado após a nossa sessão de estudos:</p>
-      <textarea id="importInput" placeholder='{"titulo":"Simulado Dia 02 - Direito Administrativo","data":"16/12/2026","questoes":[...]}'></textarea>
-      <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px;">
-        <button onclick="generateShareUrl()">🔗 Gerar Link Desta Sessão</button>
+  <!-- Confirm Finish Modal -->
+  <div id="confirmModal" class="modal-overlay">
+    <div class="modal-box" style="max-width:440px;">
+      <h3 style="font-size:18px; font-weight:800; margin-bottom:8px;">Finalizar Simulado?</h3>
+      <p id="confirmSummaryText" style="font-size:14px; color:var(--text-secondary); margin-bottom:20px;"></p>
+      <div style="display:flex; justify-content:flex-end; gap:10px;">
+        <button class="btn" onclick="closeConfirmModal()">Continuar Respondendo</button>
+        <button class="btn btn-primary" onclick="executeFinish()">Confirmar e Ver Nota</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Import Modal -->
+  <div id="importModal" class="modal-overlay">
+    <div class="modal-box">
+      <h3 style="font-size:18px; font-weight:800; margin-bottom:6px;">📥 Carregar Pacote de Questões do Dia</h3>
+      <p style="font-size:13px; color:var(--text-secondary);">
+        Cole abaixo o link do simulado ou o JSON gerado após a nossa aula de estudos:
+      </p>
+      <textarea id="importInput" placeholder='{"titulo":"Aula 02 — Direito Administrativo","data":"16/12/2026","questoes":[...]}'></textarea>
+      <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px;">
+        <button class="btn" onclick="copyShareLink()">🔗 Copiar Link Desta Prova</button>
         <div style="display:flex; gap:8px;">
-          <button onclick="closeImportModal()">Cancelar</button>
-          <button class="primary" onclick="applyImport()">Carregar Simulado</button>
+          <button class="btn" onclick="closeImportModal()">Cancelar</button>
+          <button class="btn btn-primary" onclick="applyImport()">Carregar Agora</button>
         </div>
       </div>
     </div>
   </div>
+
+  <div id="toast" class="toast"></div>
 
   <script>
     const DEFAULT_SESSION = {
@@ -529,6 +1216,13 @@
     let secondsElapsed = 0;
     let timerInterval = null;
 
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      setTimeout(() => t.classList.remove("show"), 3200);
+    }
+
     function encodePayload(obj) {
       return btoa(unescape(encodeURIComponent(JSON.stringify(obj))));
     }
@@ -537,10 +1231,10 @@
       return JSON.parse(decodeURIComponent(escape(atob(str))));
     }
 
-    function decodeSessionFromUrl() {
+    function initFromUrl() {
       const params = new URLSearchParams(window.location.search);
-      const raw = params.get("sessao") || (window.location.hash.startsWith("#dados=") ? window.location.hash.slice(7) : null);
       const revRaw = params.get("revisao");
+      const raw = params.get("sessao") || (window.location.hash.startsWith("#dados=") ? window.location.hash.slice(7) : null);
 
       if (revRaw) {
         try {
@@ -550,9 +1244,10 @@
             answers = parsedRev.userAnswers || {};
             finished = true;
             setTimeout(() => {
-              document.getElementById("reviewFilterBar").classList.remove("hidden");
-              renderAll();
-            }, 0);
+              document.getElementById("timerDot").classList.add("paused");
+              document.getElementById("reviewFilters").classList.remove("hidden");
+              executeFinish(false);
+            }, 30);
             return;
           }
         } catch (_) {}
@@ -564,23 +1259,19 @@
         if (parsed && Array.isArray(parsed.questoes) && parsed.questoes.length > 0) {
           session = parsed;
         }
-      } catch (e) {
-        try {
-          const parsedDirect = JSON.parse(decodeURIComponent(raw));
-          if (parsedDirect && Array.isArray(parsedDirect.questoes)) session = parsedDirect;
-        } catch (_) {}
-      }
+      } catch (_) {}
     }
 
     function startTimer() {
       clearInterval(timerInterval);
       secondsElapsed = 0;
+      document.getElementById("timerDot").classList.remove("paused");
       timerInterval = setInterval(() => {
         if (finished) return;
         secondsElapsed++;
         const m = String(Math.floor(secondsElapsed / 60)).padStart(2, "0");
         const s = String(secondsElapsed % 60).padStart(2, "0");
-        document.getElementById("timerDisplay").value = `${m}:${s}`;
+        document.getElementById("timerDisplay").textContent = `${m}:${s}`;
       }, 1000);
     }
 
@@ -600,14 +1291,23 @@
 
     function renderAll() {
       document.getElementById("sessionTitle").textContent = session.titulo || "Simulado CONFEF 2027";
-      document.getElementById("sessionSubtitle").textContent = `Data: ${session.data || new Date().toLocaleDateString("pt-BR")} • ${session.questoes.length} itens estilo Quadrix`;
-
       const total = session.questoes.length;
       const answeredCount = session.questoes.filter(q => answers[q.id] === "C" || answers[q.id] === "E").length;
-      document.getElementById("statTotal").textContent = total;
-      document.getElementById("statAnswered").textContent = answeredCount;
-      document.getElementById("statBlank").textContent = total - answeredCount;
-      document.getElementById("statStatus").textContent = finished ? "Finalizado" : "Em andamento";
+      const pct = Math.round((answeredCount / total) * 100);
+
+      document.getElementById("progressLabel").textContent = `Progresso: ${answeredCount} de ${total} itens respondidos`;
+      document.getElementById("progressPct").textContent = `${pct}%`;
+      document.getElementById("progressFill").style.width = `${pct}%`;
+      document.getElementById("sidebarCounter").textContent = `${answeredCount}/${total}`;
+
+      const finishBtn = document.getElementById("finishBtn");
+      if (finished) {
+        finishBtn.textContent = "🔄 Refazer Este Simulado";
+        finishBtn.onclick = resetCurrentExam;
+      } else {
+        finishBtn.textContent = "✅ Finalizar Simulado";
+        finishBtn.onclick = confirmFinish;
+      }
 
       renderPills();
       renderQuestion();
@@ -624,7 +1324,7 @@
         const q = session.questoes[idx];
         const ans = answers[q.id];
         const btn = document.createElement("button");
-        btn.className = "pill";
+        btn.className = "nav-pill";
         if (idx === currentIdx) btn.classList.add("active");
 
         const showResult = finished || (mode === "practice" && (ans === "C" || ans === "E"));
@@ -636,17 +1336,23 @@
           btn.classList.add("answered");
         }
 
-        btn.textContent = flagged[q.id] ? `${idx + 1}🚩` : `${idx + 1}`;
+        btn.textContent = idx + 1;
+        if (flagged[q.id]) {
+          const dot = document.createElement("span");
+          dot.className = "flag-dot";
+          btn.appendChild(dot);
+        }
+
         btn.onclick = () => { currentIdx = idx; renderAll(); };
         container.appendChild(btn);
       });
     }
 
     function renderQuestion() {
-      const container = document.getElementById("questionContainer");
+      const container = document.getElementById("questionContent");
       const visibleIndices = getFilteredIndices();
       if (visibleIndices.length === 0) {
-        container.innerHTML = `<p style="padding:16px; color:var(--muted);">Nenhuma questão neste filtro de revisão.</p>`;
+        container.innerHTML = `<p style="padding:20px 0; color:var(--text-muted);">Nenhuma questão encontrada neste filtro.</p>`;
         return;
       }
       if (!visibleIndices.includes(currentIdx)) currentIdx = visibleIndices[0];
@@ -656,42 +1362,71 @@
       const mode = document.getElementById("modeSelect").value;
       const showFeedback = finished || (mode === "practice" && (ans === "C" || ans === "E"));
 
-      const getOptClass = (val) => {
-        let cls = "opt-btn";
+      const getCardClass = (val) => {
+        let cls = "choice-card";
         if (!showFeedback) {
           if (ans === val) cls += " selected";
         } else {
-          if (val === q.gabarito) cls += " is-correct";
-          else if (ans === val && ans !== q.gabarito) cls += " is-wrong";
+          if (val === q.gabarito) cls += " correct-ans";
+          else if (ans === val && ans !== q.gabarito) cls += " wrong-ans";
         }
         return cls;
       };
 
-      let feedbackHtml = "";
+      let explanationHtml = "";
       if (showFeedback) {
         const isRight = ans === q.gabarito;
         const isBlank = !ans || ans === "B";
-        const statusText = isBlank ? "⚪ Item deixado em branco (0,00 pt)" : isRight ? "✅ Você acertou este item!" : "❌ Item incorreto";
-        const boxClass = isBlank ? "rationale" : isRight ? "rationale ok" : "rationale err";
-        feedbackHtml = `
-          <div class="${boxClass}">
-            <strong>${statusText} • Gabarito Oficial: ${q.gabarito === "C" ? "CERTO" : "ERRADO"}</strong>
-            <p style="margin-top:6px;">${q.comentario}</p>
+        const boxCls = isBlank ? "explanation-box" : isRight ? "explanation-box ok" : "explanation-box err";
+        const badgeTxt = isBlank ? "⚪ Item em Branco (0,00 pt)" : isRight ? "✅ Resposta Correta (+1,00 pt)" : "❌ Resposta Incorreta";
+        explanationHtml = `
+          <div class="${boxCls}">
+            <div class="explanation-title">
+              <span>${badgeTxt}</span>
+              <span>Gabarito Quadrix: ${q.gabarito === "C" ? "CERTO" : "ERRADO"}</span>
+            </div>
+            <div class="explanation-body">${q.comentario}</div>
           </div>
         `;
       }
 
+      const flagBtn = document.getElementById("flagBtn");
+      if (flagBtn) {
+        flagBtn.textContent = flagged[q.id] ? "🚩 Dúvida Marcada (R)" : "🚩 Marcar Dúvida (R)";
+      }
+
       container.innerHTML = `
-        <div class="q-meta">
-          <span><strong>Item ${currentIdx + 1}</strong> de ${session.questoes.length}</span>
-          <span class="q-topic">${q.disciplina}</span>
+        <div class="q-animate">
+          <div class="q-header">
+            <div class="q-number-badge">
+              <span>ITEM ${String(currentIdx + 1).padStart(2, "0")}</span>
+              de ${session.questoes.length}
+            </div>
+            <span class="topic-chip">${q.disciplina}</span>
+          </div>
+
+          <p class="q-text">${q.enunciado}</p>
+
+          <div class="choices">
+            <button class="${getCardClass("C")}" onclick="markAnswer('C')" ${finished ? "disabled" : ""}>
+              <div class="choice-key">C</div>
+              <div class="choice-label">
+                <strong>CERTO</strong>
+                <span>Concordo integralmente com o item</span>
+              </div>
+            </button>
+
+            <button class="${getCardClass("E")}" onclick="markAnswer('E')" ${finished ? "disabled" : ""}>
+              <div class="choice-key">E</div>
+              <div class="choice-label">
+                <strong>ERRADO</strong>
+                <span>Há incorreção total ou parcial</span>
+              </div>
+            </button>
+          </div>
+
+          ${explanationHtml}
         </div>
-        <p class="q-statement">${q.enunciado}</p>
-        <div class="options-grid">
-          <button class="${getOptClass("C")}" onclick="markAnswer('C')">C — CERTO</button>
-          <button class="${getOptClass("E")}" onclick="markAnswer('E')">E — ERRADO</button>
-        </div>
-        ${feedbackHtml}
       `;
     }
 
@@ -700,9 +1435,20 @@
       const q = session.questoes[currentIdx];
       answers[q.id] = val;
       renderAll();
+
+      const autoNext = document.getElementById("autoNextCheck").checked;
+      const mode = document.getElementById("modeSelect").value;
+      if (autoNext && mode === "official" && (val === "C" || val === "E")) {
+        setTimeout(() => {
+          if (currentIdx < session.questoes.length - 1) {
+            currentIdx++;
+            renderAll();
+          }
+        }, 240);
+      }
     }
 
-    function toggleMarkReview() {
+    function toggleFlag() {
       const q = session.questoes[currentIdx];
       flagged[q.id] = !flagged[q.id];
       renderAll();
@@ -720,29 +1466,74 @@
       if (pos >= 0 && pos < list.length - 1) { currentIdx = list[pos + 1]; renderAll(); }
     }
 
-    function changeSettings() { renderAll(); }
+    function confirmFinish() {
+      const total = session.questoes.length;
+      const answeredCount = session.questoes.filter(q => answers[q.id] === "C" || answers[q.id] === "E").length;
+      const blankCount = total - answeredCount;
+      document.getElementById("confirmSummaryText").textContent =
+        `Você respondeu ${answeredCount} de ${total} itens (${blankCount} em branco). Deseja encerrar a prova e calcular sua nota líquida Quadrix?`;
+      document.getElementById("confirmModal").classList.add("open");
+    }
 
-    function finishExam() {
+    function closeConfirmModal() {
+      document.getElementById("confirmModal").classList.remove("open");
+    }
+
+    function executeFinish(saveHistoryFlag = true) {
+      closeConfirmModal();
       finished = true;
       clearInterval(timerInterval);
-      const penalty = parseFloat(document.getElementById("penaltySelect").value);
+      document.getElementById("timerDot").classList.add("paused");
 
+      const penalty = parseFloat(document.getElementById("penaltySelect").value);
       let correct = 0, wrong = 0, blank = 0;
+      const topicMap = {};
+
       session.questoes.forEach(q => {
+        if (!topicMap[q.disciplina]) topicMap[q.disciplina] = { total: 0, correct: 0 };
+        topicMap[q.disciplina].total++;
+
         const ans = answers[q.id];
         if (!ans || ans === "B") blank++;
-        else if (ans === q.gabarito) correct++;
-        else wrong++;
+        else if (ans === q.gabarito) {
+          correct++;
+          topicMap[q.disciplina].correct++;
+        } else {
+          wrong++;
+        }
       });
 
       const netScore = Math.max(0, correct - wrong * penalty);
       const pct = Math.round((correct / session.questoes.length) * 100);
+      const timeText = document.getElementById("timerDisplay").textContent;
 
-      document.getElementById("resScore").textContent = netScore.toFixed(2).replace(".", ",");
-      document.getElementById("resCorrect").textContent = correct;
-      document.getElementById("resWrong").textContent = wrong;
-      document.getElementById("resBlank").textContent = blank;
-      document.getElementById("resPct").textContent = `${pct}%`;
+      document.getElementById("resDateBadge").textContent = `Data: ${session.data}`;
+      document.getElementById("ringScoreVal").textContent = netScore.toFixed(2).replace(".", ",");
+      document.getElementById("kpiCorrect").textContent = correct;
+      document.getElementById("kpiWrong").textContent = wrong;
+      document.getElementById("kpiBlank").textContent = blank;
+      document.getElementById("kpiPct").textContent = `${pct}%`;
+      document.getElementById("kpiTime").textContent = timeText;
+
+      // Animate SVG Ring
+      const circumference = 351.86;
+      const ratio = Math.min(1, netScore / session.questoes.length);
+      document.getElementById("scoreRingCircle").style.strokeDashoffset = circumference * (1 - ratio);
+
+      // Render Topic Breakdown
+      const topicList = document.getElementById("topicBreakdownList");
+      topicList.innerHTML = Object.entries(topicMap).map(([disc, data]) => {
+        const tPct = Math.round((data.correct / data.total) * 100);
+        return `
+          <div class="topic-row">
+            <span style="font-weight:600;">${disc}</span>
+            <div style="display:flex; align-items:center; gap:10px;">
+              <div class="topic-bar-bg"><div class="topic-bar-fill" style="width:${tPct}%"></div></div>
+              <span style="font-family:'JetBrains Mono',monospace; font-size:12px;">${data.correct}/${data.total} (${tPct}%)</span>
+            </div>
+          </div>
+        `;
+      }).join("");
 
       const baseUrl = window.location.origin + window.location.pathname;
       const reviewPayload = encodePayload({ sessionData: session, userAnswers: answers });
@@ -750,30 +1541,45 @@
 
       const report = [
         `📌 SIMULADO REALIZADO — CONFEF 2027 (QUADRIX)`,
-        `• Simulado: ${session.titulo}`,
-        `• Data: ${session.data} | Tempo: ${document.getElementById("timerDisplay").value}`,
-        `• Certas: ${correct} | Erradas: ${wrong} | Em Branco: ${blank} (Total: ${session.questoes.length})`,
-        `• Nota Líquida (Fator -${penalty}): ${netScore.toFixed(2)} pts (${pct}% de acerto)`,
-        `• Link Direto de Revisão: ${reviewUrl}`
+        `- Simulado: ${session.titulo}`,
+        `- Data: ${session.data} | Tempo: ${timeText}`,
+        `- Certas: ${correct} | Erradas: ${wrong} | Em Branco: ${blank} (Total: ${session.questoes.length})`,
+        `- Nota Líquida (Fator -${penalty}): ${netScore.toFixed(2)} pts (${pct}% de acerto)`,
+        `- Link Direto de Revisão: ${reviewUrl}`
       ].join("\n");
 
       document.getElementById("notebookOutput").textContent = report;
-      document.getElementById("resultSection").classList.remove("hidden");
-      document.getElementById("reviewFilterBar").classList.remove("hidden");
+      document.getElementById("resultsPanel").classList.remove("hidden");
+      document.getElementById("reviewFilters").classList.remove("hidden");
 
-      saveToHistory({
-        titulo: session.titulo,
-        data: session.data,
-        certas: correct,
-        erradas: wrong,
-        branco: blank,
-        nota: netScore.toFixed(2),
-        sessionData: session,
-        userAnswers: answers
-      });
+      if (saveHistoryFlag) {
+        saveToHistory({
+          titulo: session.titulo,
+          data: session.data,
+          certas: correct,
+          erradas: wrong,
+          branco: blank,
+          nota: netScore.toFixed(2).replace(".", ","),
+          sessionData: session,
+          userAnswers: answers
+        });
+      }
 
       renderAll();
       window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function resetCurrentExam() {
+      answers = {};
+      flagged = {};
+      finished = false;
+      filterMode = "all";
+      currentIdx = 0;
+      document.getElementById("resultsPanel").classList.add("hidden");
+      document.getElementById("reviewFilters").classList.add("hidden");
+      startTimer();
+      renderAll();
+      showToast("🔄 Simulado reiniciado!");
     }
 
     function startReviewMode(mode) {
@@ -781,7 +1587,7 @@
       const list = getFilteredIndices();
       if (list.length > 0) currentIdx = list[0];
       renderAll();
-      document.getElementById("questionContainer").scrollIntoView({ behavior: "smooth" });
+      document.getElementById("questionCard").scrollIntoView({ behavior: "smooth" });
     }
 
     function setFilter(mode) {
@@ -794,38 +1600,42 @@
     function copyNotebookReport() {
       const text = document.getElementById("notebookOutput").textContent;
       navigator.clipboard.writeText(text).then(() => {
-        alert("✅ Resumo + Link de Revisão copiados! Cole aqui no chat para salvar no seu caderno CONFEF 2027.");
+        showToast("📋 Resumo + Link de Revisão copiados! Cole aqui no chat.");
       });
     }
 
     function saveToHistory(entry) {
-      const hist = JSON.parse(localStorage.getItem("confef_simulados_hist") || "[]");
+      const hist = JSON.parse(localStorage.getItem("confef_simulados_v2") || "[]");
       hist.unshift(entry);
-      localStorage.setItem("confef_simulados_hist", JSON.stringify(hist.slice(0, 30)));
+      localStorage.setItem("confef_simulados_v2", JSON.stringify(hist.slice(0, 40)));
     }
 
     function renderHistory() {
       const listEl = document.getElementById("historyList");
-      const hist = JSON.parse(localStorage.getItem("confef_simulados_hist") || "[]");
+      const hist = JSON.parse(localStorage.getItem("confef_simulados_v2") || "[]");
       if (hist.length === 0) {
-        listEl.innerHTML = `<p style="font-size:13px; color:var(--muted); margin-top:8px;">Nenhum simulado finalizado ainda.</p>`;
+        listEl.innerHTML = `<div class="card" style="text-align:center; color:var(--text-muted); font-size:13.5px;">Nenhum simulado finalizado neste navegador ainda.</div>`;
         return;
       }
       listEl.innerHTML = hist.map((item, idx) => `
-        <div class="history-item">
+        <div class="history-card">
           <div>
-            <strong>${item.titulo}</strong>
-            <div style="font-size:12px; color:var(--muted);">
-              📅 ${item.data} • ✅ ${item.certas} certas • ❌ ${item.erradas} erradas • ⚪ ${item.branco} branco • 🏆 Nota: <strong>${item.nota}</strong>
+            <div style="font-weight:700; font-size:14.5px; margin-bottom:6px;">${item.titulo}</div>
+            <div style="display:flex; flex-wrap:wrap; gap:6px; align-items:center;">
+              <span class="badge-chip" style="background:var(--surface-2); border:1px solid var(--border);">📅 ${item.data}</span>
+              <span class="badge-chip" style="background:var(--success-soft); color:var(--success);">✅ ${item.certas} certas</span>
+              <span class="badge-chip" style="background:var(--danger-soft); color:var(--danger);">❌ ${item.erradas} erradas</span>
+              <span class="badge-chip" style="background:var(--warning-soft); color:var(--warning);">⚪ ${item.branco} branco</span>
+              <span class="badge-chip" style="background:var(--primary-soft); color:var(--primary);">🏆 Nota: ${item.nota}</span>
             </div>
           </div>
-          <button class="primary" onclick="loadHistoryReview(${idx})">🔎 Revisar</button>
+          <button class="btn btn-primary btn-sm" onclick="loadHistoryReview(${idx})">🔎 Revisar Prova</button>
         </div>
       `).join("");
     }
 
     function loadHistoryReview(idx) {
-      const hist = JSON.parse(localStorage.getItem("confef_simulados_hist") || "[]");
+      const hist = JSON.parse(localStorage.getItem("confef_simulados_v2") || "[]");
       const item = hist[idx];
       if (!item) return;
       session = item.sessionData;
@@ -833,14 +1643,14 @@
       finished = true;
       filterMode = "all";
       currentIdx = 0;
-      document.getElementById("reviewFilterBar").classList.remove("hidden");
-      renderAll();
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      document.getElementById("reviewFilters").classList.remove("hidden");
+      executeFinish(false);
     }
 
     function clearHistory() {
-      localStorage.removeItem("confef_simulados_hist");
+      localStorage.removeItem("confef_simulados_v2");
       renderHistory();
+      showToast("🗑️ Histórico local limpo.");
     }
 
     function openImportModal() { document.getElementById("importModal").classList.add("open"); }
@@ -856,49 +1666,58 @@
           jsonStr = decodeURIComponent(escape(atob(url.searchParams.get("sessao"))));
         }
         const parsed = JSON.parse(jsonStr);
-        if (!parsed.questoes || !Array.isArray(parsed.questoes)) throw new Error("Formato inválido");
+        if (!parsed.questoes || !Array.isArray(parsed.questoes)) throw new Error("Inválido");
         session = parsed;
         answers = {};
         flagged = {};
         finished = false;
         filterMode = "all";
         currentIdx = 0;
-        document.getElementById("resultSection").classList.add("hidden");
-        document.getElementById("reviewFilterBar").classList.add("hidden");
+        document.getElementById("resultsPanel").classList.add("hidden");
+        document.getElementById("reviewFilters").classList.add("hidden");
         startTimer();
         renderAll();
         closeImportModal();
+        showToast("✅ Novo simulado carregado com sucesso!");
       } catch (e) {
-        alert("Erro ao ler o pacote: verifique se o JSON ou link está completo.");
+        alert("Não foi possível ler o pacote. Verifique se colou o link ou o JSON completo.");
       }
     }
 
-    function generateShareUrl() {
+    function copyShareLink() {
       const encoded = encodePayload(session);
       const baseUrl = window.location.origin + window.location.pathname;
       const fullUrl = `${baseUrl}?sessao=${encoded}`;
       document.getElementById("importInput").value = fullUrl;
       navigator.clipboard?.writeText(fullUrl);
-      alert("🔗 Link gerado e copiado! Você pode abrir este link de qualquer dispositivo.");
+      showToast("🔗 Link do simulado copiado!");
     }
 
     function toggleTheme() {
       const isDark = document.documentElement.getAttribute("data-theme") === "dark";
-      document.documentElement.setAttribute("data-theme", isDark ? "light" : "dark");
+      const next = isDark ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", next);
+      localStorage.setItem("confef_theme", next);
+      document.getElementById("themeBtn").textContent = next === "dark" ? "☀️ Claro" : "🌙 Escuro";
     }
 
+    const savedTheme = localStorage.getItem("confef_theme") || "dark";
+    document.documentElement.setAttribute("data-theme", savedTheme);
+    document.getElementById("themeBtn").textContent = savedTheme === "dark" ? "☀️ Claro" : "🌙 Escuro";
+
     document.addEventListener("keydown", (e) => {
-      if (document.getElementById("importModal").classList.contains("open")) return;
+      if (document.getElementById("importModal").classList.contains("open") ||
+          document.getElementById("confirmModal").classList.contains("open")) return;
       const k = e.key.toLowerCase();
       if (k === "c") markAnswer("C");
       else if (k === "e") markAnswer("E");
       else if (k === "b") markAnswer("B");
-      else if (k === "r") toggleMarkReview();
+      else if (k === "r") toggleFlag();
       else if (e.key === "ArrowRight") nextQuestion();
       else if (e.key === "ArrowLeft") prevQuestion();
     });
 
-    decodeSessionFromUrl();
+    initFromUrl();
     startTimer();
     renderAll();
   </script>
